@@ -1,12 +1,22 @@
 import { useState, useEffect } from 'react';
+import PortalIcon from './Icons';
+
+const ICON_BY_TITLE = {
+  'Loan Origination AI': 'bank',
+  'Fraud Detection': 'shield-card',
+  'Claims Automation': 'file-check',
+  'Underwriting Assistant': 'trending-up',
+  'Portfolio Insights': 'bar-chart',
+  'Regulatory Monitor': 'shield-check',
+};
 
 const BFSI_DATA = [
-  { c: 'Banking',        i: '🏦', t: 'Loan Origination AI',    d: 'Automates document intake, KYC checks and credit pre-scoring.' },
-  { c: 'Banking',        i: '💳', t: 'Fraud Detection',         d: 'Real-time anomaly detection on card and UPI transactions.' },
-  { c: 'Insurance',      i: '📄', t: 'Claims Automation',       d: 'Extracts, validates and routes claims with human-in-the-loop review.' },
-  { c: 'Insurance',      i: '📈', t: 'Underwriting Assistant',  d: 'Risk summaries from policy documents using RAG.' },
-  { c: 'Capital Markets',i: '📊', t: 'Portfolio Insights',      d: 'Explainable analytics dashboards for advisors.' },
-  { c: 'Compliance',     i: '🛡️', t: 'Regulatory Monitor',      d: 'Tracks circulars and maps them to internal controls.' },
+  { c: 'Banking',         icon: 'bank',         t: 'Loan Origination AI',    d: 'Automates document intake, KYC checks and credit pre-scoring.' },
+  { c: 'Banking',         icon: 'shield-card',  t: 'Fraud Detection',         d: 'Real-time anomaly detection on card and UPI transactions.' },
+  { c: 'Insurance',       icon: 'file-check',   t: 'Claims Automation',       d: 'Extracts, validates and routes claims with human-in-the-loop review.' },
+  { c: 'Insurance',       icon: 'trending-up',  t: 'Underwriting Assistant',  d: 'Risk summaries from policy documents using RAG.' },
+  { c: 'Capital Markets', icon: 'bar-chart',    t: 'Portfolio Insights',      d: 'Explainable analytics dashboards for advisors.' },
+  { c: 'Compliance',      icon: 'shield-check', t: 'Regulatory Monitor',      d: 'Tracks circulars and maps them to internal controls.' },
 ];
 
 const CATEGORIES = ['All', ...new Set(BFSI_DATA.map(x => x.c))];
@@ -44,7 +54,9 @@ export default function BFSISection() {
         {filtered.map((x, i) => (
           <div className="card bfsi-card" key={i} style={{ animationDelay: `${i * 60}ms` }}>
             <div>
-              <div className="ico">{x.i}</div>
+              <div className="ico">
+                <PortalIcon name={x.icon || ICON_BY_TITLE[x.t] || 'shield-check'} />
+              </div>
               <h3>{x.t}</h3>
               <p>{x.d}</p>
             </div>

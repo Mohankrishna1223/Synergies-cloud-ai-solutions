@@ -88,7 +88,23 @@ export default function InternshipPortal() {
 
       <div className="grid">
         {loading ? (
-          <div className="empty">Loading internships from database…</div>
+          [0, 1, 2].map(idx => (
+            <div className="card job skeleton-card" key={idx} aria-hidden="true">
+              <div className="sk-box" style={{ width: '100%', height: 180, borderRadius: 0 }} />
+              <div className="job-body" style={{ gap: 12 }}>
+                <div className="sk-box sk-line" style={{ width: '75%', height: 20 }} />
+                <div className="sk-box sk-line" style={{ width: '55%', height: 14 }} />
+                <div style={{ display: 'flex', gap: 8 }}>
+                  <div className="sk-box sk-pill" style={{ width: 68, height: 24 }} />
+                  <div className="sk-box sk-pill" style={{ width: 80, height: 24 }} />
+                </div>
+                <div className="row" style={{ marginTop: 10 }}>
+                  <div className="sk-box sk-pill" style={{ width: 90, height: 24 }} />
+                  <div className="sk-box sk-pill" style={{ width: 84, height: 36 }} />
+                </div>
+              </div>
+            </div>
+          ))
         ) : filtered.length === 0 ? (
           <div className="empty">No internships match your filters.</div>
         ) : (

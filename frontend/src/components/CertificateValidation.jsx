@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import PortalIcon from './Icons';
 
 export default function CertificateValidation() {
   const [studentId, setStudentId] = useState('');
@@ -76,7 +77,7 @@ export default function CertificateValidation() {
 
             <div className="company-details">
               <div className="detail-item">
-                <span className="detail-icon">🛡️</span>
+                <span className="detail-icon"><PortalIcon name="shield-check" size={18} /></span>
                 <div>
                   <strong>Tamper-Proof Registry</strong>
                   <p>Direct query against our AWS cloud certificate database.</p>
@@ -84,7 +85,7 @@ export default function CertificateValidation() {
               </div>
 
               <div className="detail-item">
-                <span className="detail-icon">📋</span>
+                <span className="detail-icon"><PortalIcon name="clipboard" size={18} /></span>
                 <div>
                   <strong>Required Information</strong>
                   <p>Enter the exact Student ID (e.g. STU-1001) and Full Name as printed on the certificate.</p>
@@ -92,7 +93,7 @@ export default function CertificateValidation() {
               </div>
 
               <div className="detail-item">
-                <span className="detail-icon">⚡</span>
+                <span className="detail-icon"><PortalIcon name="activity" size={18} /></span>
                 <div>
                   <strong>Real-time API Status</strong>
                   <p>Powered by our FastAPI Certificate Automation Backend.</p>
@@ -145,10 +146,14 @@ export default function CertificateValidation() {
                         color: '#ef4444',
                         fontSize: '13px',
                         lineHeight: '1.4',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px',
                       }}
                       role="alert"
                     >
-                      ⚠️ {error}
+                      <PortalIcon name="alert-triangle" size={16} />
+                      <span>{error}</span>
                     </div>
                   )}
 
@@ -179,7 +184,7 @@ export default function CertificateValidation() {
                     gap: '8px',
                   }}
                 >
-                  <span>✅</span> {result.message}
+                  <PortalIcon name="check-circle" size={16} /> {result.message}
                 </div>
 
                 <div

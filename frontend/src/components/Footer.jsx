@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import PortalIcon from './Icons';
 
 export default function Footer() {
   const [subject, setSubject] = useState('');
@@ -26,7 +27,7 @@ export default function Footer() {
 
             <div className="company-details">
               <div className="detail-item">
-                <span className="detail-icon" aria-hidden="true">📍</span>
+                <span className="detail-icon" aria-hidden="true"><PortalIcon name="map-pin" size={18} /></span>
                 <div>
                   <strong>Regd. Office</strong>
                   <p>202, Plot no 526, Sarah Enclave, Gayatri Nagar, Madhapur, Hyderabad - 500018</p>
@@ -34,7 +35,7 @@ export default function Footer() {
               </div>
 
               <div className="detail-item">
-                <span className="detail-icon" aria-hidden="true">📞</span>
+                <span className="detail-icon" aria-hidden="true"><PortalIcon name="phone" size={18} /></span>
                 <div>
                   <strong>Phone</strong>
                   <p><a href="tel:+919866856453">+91 9866856453</a></p>
@@ -42,7 +43,7 @@ export default function Footer() {
               </div>
 
               <div className="detail-item">
-                <span className="detail-icon" aria-hidden="true">✉️</span>
+                <span className="detail-icon" aria-hidden="true"><PortalIcon name="mail" size={18} /></span>
                 <div>
                   <strong>Email</strong>
                   <p><a href="mailto:askhr@synergycloudai.com">askhr@synergycloudai.com</a></p>
@@ -50,7 +51,7 @@ export default function Footer() {
               </div>
 
               <div className="detail-item">
-                <span className="detail-icon" aria-hidden="true">🌐</span>
+                <span className="detail-icon" aria-hidden="true"><PortalIcon name="globe" size={18} /></span>
                 <div>
                   <strong>Website</strong>
                   <p><a href="https://www.synergycloudaisolutions.com" target="_blank" rel="noreferrer">www.synergycloudaisolutions.com</a></p>
@@ -90,8 +91,8 @@ export default function Footer() {
               </div>
 
               <div className="mail-form-actions">
-                <button type="submit" className="btn solid btn-draft">
-                  ✉️ Draft Mail
+                <button type="submit" className="btn solid btn-draft" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+                  <PortalIcon name="mail" size={16} /> Draft Mail
                 </button>
                 <a
                   href="mailto:askhr@synergycloudai.com"

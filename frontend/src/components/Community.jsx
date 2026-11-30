@@ -1,10 +1,11 @@
 import { StudentJourney } from './FlowCharts';
+import PortalIcon from './Icons';
 
 const CARDS = [
-  { i: '🛠️', t: 'AI services',          d: 'Enterprise AI, RAG platforms and cloud engineering for BFSI clients.' },
-  { i: '🌱', t: 'Our own talent pipeline', d: 'Interns learn on live delivery work and grow into our teams.' },
-  { i: '🎓', t: 'Free to apply',          d: 'Students can apply to any internship at no cost.' },
-  { i: '🤝', t: 'Community building',     d: 'Mentoring, study circles and shared learning that lift everyone.' },
+  { icon: 'layers', t: 'AI services',            d: 'Enterprise AI, RAG platforms and cloud engineering for BFSI clients.' },
+  { icon: 'rocket', t: 'Our own talent pipeline', d: 'Interns learn on live delivery work and grow into our teams.' },
+  { icon: 'award',  t: 'Free to apply',          d: 'Students can apply to any internship at no cost.' },
+  { icon: 'users',  t: 'Community building',     d: 'Mentoring, study circles and shared learning that lift everyone.' },
 ];
 
 export default function Community() {
@@ -18,7 +19,9 @@ export default function Community() {
       <div className="grid reveal">
         {CARDS.map((c, i) => (
           <div className="card" key={i}>
-            <div className="ico">{c.i}</div>
+            <div className="ico">
+              <PortalIcon name={c.icon} />
+            </div>
             <h3>{c.t}</h3>
             <p>{c.d}</p>
           </div>

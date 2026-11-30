@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import PortalIcon from './Icons';
 
 const FAQ = {
   'What internships are open?': 'We have 8 sample roles open across AI, Backend, Frontend, Cloud, Analytics and Quality. Use the filters in the Internship Portal section.',
@@ -39,11 +40,15 @@ export default function ChatBot({ open, onClose }) {
 
   return (
     <>
-      <button id="fab" className="fab" aria-label="Open chat" onClick={onClose}>💬</button>
+      <button id="fab" className="fab" aria-label="Open chat" onClick={onClose}>
+        <PortalIcon name="message-square" size={23} />
+      </button>
       <div id="chat" className={`chat-panel${open ? ' open' : ''}`} role="dialog" aria-label="Synergy AI chat">
         <div className="ch">
           <span>Synergy AI</span>
-          <button onClick={onClose} aria-label="Close">✕</button>
+          <button onClick={onClose} aria-label="Close">
+            <PortalIcon name="close" size={18} />
+          </button>
         </div>
         <div className="msgs" ref={msgsRef}>
           {msgs.map((m, i) => <div key={i} className={`msg ${m.c}`}>{m.t}</div>)}
@@ -60,7 +65,9 @@ export default function ChatBot({ open, onClose }) {
             onKeyDown={e => e.key === 'Enter' && send()}
             placeholder="Ask me anything"
           />
-          <button onClick={send} aria-label="Send">➤</button>
+          <button onClick={send} aria-label="Send">
+            <PortalIcon name="send" size={16} />
+          </button>
         </div>
       </div>
     </>

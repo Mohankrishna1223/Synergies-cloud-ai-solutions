@@ -1,7 +1,9 @@
+import PortalIcon from './Icons';
+
 const CARDS = [
-  { i: '🧠', t: 'RAG Platforms',      d: 'Retrieval-augmented assistants grounded in policy and product documents.' },
-  { i: '☁️', t: 'Cloud Engineering',  d: 'Secure, scalable AWS-based architectures for regulated industries.' },
-  { i: '🛡️', t: 'Responsible AI',     d: 'Audit trails, explainability and governance built in from day one.' },
+  { icon: 'cpu',          t: 'RAG Platforms',      d: 'Retrieval-augmented assistants grounded in policy and product documents.' },
+  { icon: 'cloud',        t: 'Cloud Engineering',  d: 'Secure, scalable AWS-based architectures for regulated industries.' },
+  { icon: 'shield-check', t: 'Responsible AI',     d: 'Audit trails, explainability and governance built in from day one.' },
 ];
 
 export default function AppliedAI() {
@@ -12,7 +14,9 @@ export default function AppliedAI() {
       <div className="grid reveal">
         {CARDS.map((c, i) => (
           <div className="card" key={i}>
-            <div className="ico">{c.i}</div>
+            <div className="ico">
+              <PortalIcon name={c.icon} />
+            </div>
             <h3>{c.t}</h3>
             <p>{c.d}</p>
           </div>
