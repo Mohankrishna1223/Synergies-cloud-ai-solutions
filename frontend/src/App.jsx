@@ -106,7 +106,6 @@ export default function App() {
       <Header
         theme={theme}
         toggleTheme={toggleTheme}
-        onChat={() => setChatOpen(o => !o)}
       />
 
       {/* ── HERO SLIDER: first thing visible on load ── */}

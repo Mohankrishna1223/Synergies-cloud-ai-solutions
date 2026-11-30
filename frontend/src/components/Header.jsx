@@ -1,4 +1,4 @@
-export default function Header({ theme, toggleTheme, onChat }) {
+export default function Header({ theme, toggleTheme }) {
   return (
     <header className="header">
       <a className="logo" href="#top">
@@ -38,7 +38,13 @@ export default function Header({ theme, toggleTheme, onChat }) {
             </svg>
           </span>
         </button>
-        <button className="btn" onClick={onChat}>Let's Connect</button>
+        <button
+          type="button"
+          className="btn"
+          onClick={() => document.getElementById('connect')?.scrollIntoView({ behavior: 'smooth' })}
+        >
+          Let's Connect
+        </button>
       </nav>
     </header>
   );

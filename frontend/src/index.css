@@ -374,6 +374,83 @@ h2 { font-size: clamp(28px,4vw,44px); letter-spacing: -0.02em; margin: 0 0 8px; 
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
 }
 
+.connect-card--featured {
+  background: linear-gradient(135deg, #071629 0%, #0d2747 55%, #0a365c 100%);
+  border: 1px solid rgba(0, 174, 239, 0.28);
+  color: #eaf2fb;
+  box-shadow: 0 22px 54px rgba(7, 22, 41, 0.28);
+}
+
+.connect-card--featured .connect-badge {
+  color: #38bdf8;
+  background: rgba(0, 174, 239, 0.16);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.connect-card--featured .connect-info h3,
+.connect-card--featured .mail-drafter-box h4 {
+  color: #ffffff;
+}
+
+.connect-card--featured .connect-desc,
+.connect-card--featured .mail-drafter-subtitle,
+.connect-card--featured .detail-item strong,
+.connect-card--featured .form-group label {
+  color: #a9bed4;
+}
+
+.connect-card--featured .detail-item p {
+  color: #eaf2fb;
+}
+
+.connect-card--featured .detail-item a {
+  color: #38bdf8;
+}
+
+.connect-card--featured .detail-item a:hover {
+  color: #7dd3fc;
+}
+
+.connect-card--featured .detail-icon {
+  background: rgba(0, 174, 239, 0.16);
+  color: #38bdf8;
+}
+
+.connect-card--featured .mail-drafter-box {
+  background: rgba(8, 18, 31, 0.58);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  backdrop-filter: blur(10px);
+}
+
+.connect-card--featured .form-group input,
+.connect-card--featured .form-group textarea {
+  background: rgba(15, 31, 52, 0.85);
+  border-color: rgba(148, 163, 184, 0.25);
+  color: #f8fafc;
+}
+
+.connect-card--featured .form-group input::placeholder,
+.connect-card--featured .form-group textarea::placeholder {
+  color: #7c93ac;
+}
+
+.connect-card--featured .form-group input:focus,
+.connect-card--featured .form-group textarea:focus {
+  border-color: #38bdf8;
+}
+
+.connect-card--featured .btn-draft {
+  background: linear-gradient(90deg, #00aeef, #0284c7);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.connect-card--featured .btn-draft:hover {
+  background: linear-gradient(90deg, #38bdf8, #00aeef);
+  border-color: transparent;
+  color: #061322;
+}
+
 .connect-badge {
   display: inline-block;
   font-size: 11px;

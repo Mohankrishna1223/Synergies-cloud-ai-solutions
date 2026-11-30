@@ -17,7 +17,7 @@ export default function Footer() {
     <footer id="connect" className="site-footer">
       {/* ── CONNECT BOX ── */}
       <div className="connect-wrapper reveal in">
-        <div className="connect-card">
+        <div className="connect-card connect-card--featured">
           <div className="connect-info">
             <span className="connect-badge">CONNECT WITH US</span>
             <h3>Registered Corporate Office</h3>
@@ -47,14 +47,6 @@ export default function Footer() {
                 <div>
                   <strong>Email</strong>
                   <p><a href="mailto:askhr@synergycloudai.com">askhr@synergycloudai.com</a></p>
-                </div>
-              </div>
-
-              <div className="detail-item">
-                <span className="detail-icon" aria-hidden="true"><PortalIcon name="globe" size={18} /></span>
-                <div>
-                  <strong>Website</strong>
-                  <p><a href="https://www.synergycloudaisolutions.com" target="_blank" rel="noreferrer">www.synergycloudaisolutions.com</a></p>
                 </div>
               </div>
             </div>
@@ -94,12 +86,6 @@ export default function Footer() {
                 <button type="submit" className="btn solid btn-draft" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
                   <PortalIcon name="mail" size={16} /> Draft Mail
                 </button>
-                <a
-                  href="mailto:askhr@synergycloudai.com"
-                  className="btn btn-outline"
-                >
-                  Direct Mail Link
-                </a>
               </div>
             </form>
           </div>
