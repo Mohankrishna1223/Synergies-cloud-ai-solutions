@@ -42,7 +42,7 @@ export default function Header({ theme, toggleTheme, activeSection }) {
               <rect x="50" y="36" width="8" height="22" fill="#00aeef" />
             </svg>
             <span className="logo-text">
-              <span className="title-4">Synergy Cloud</span>
+              <span className="title-3">Synergy Cloud</span>
               <span className="caption-5 logo-sub">AI SOLUTIONS</span>
             </span>
           </a>

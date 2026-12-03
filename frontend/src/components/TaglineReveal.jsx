@@ -26,7 +26,7 @@ export default function TaglineReveal() {
   const words = TAGLINE.split(' ');
 
   return (
-    <section className="tagline-section" aria-label="Core mission">
+    <section className="tagline-section section alt" aria-label="Core mission">
       <div className="container">
         <p className="heading-2 tagline-wrap" ref={ref}>
           {words.map((word, idx) => (

@@ -175,7 +175,7 @@ body {
   pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--space-200);
   padding: var(--space-75) var(--space-100);
   background: var(--nav-bg);
   backdrop-filter: blur(12px);
@@ -428,7 +428,7 @@ html.theme-transition::view-transition-new(root) { z-index: 9999; }
 }
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1.15fr 0.85fr;
   gap: var(--space-600);
   align-items: center;
 }
@@ -511,6 +511,7 @@ html.theme-transition::view-transition-new(root) { z-index: 9999; }
 }
 .hero-visual-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-100);
@@ -557,8 +558,8 @@ html.theme-transition::view-transition-new(root) { z-index: 9999; }
 .card {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: var(--radius-xl);
-  padding: var(--space-300);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-200);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -737,6 +738,41 @@ html.theme-transition::view-transition-new(root) { z-index: 9999; }
   color: var(--success);
 }
 
+/* Applied AI Architectural Spec Rows */
+.spec-list {
+  display: grid;
+  gap: var(--space-200);
+}
+.spec-row {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-200);
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: var(--space-300);
+  align-items: center;
+  transition: transform var(--dur-layout) var(--ease-base), border-color var(--dur-hover) var(--ease-base);
+}
+.spec-row:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand);
+}
+.spec-index {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--brand);
+  display: grid;
+  place-items: center;
+}
+.spec-content {
+  display: grid;
+  gap: var(--space-50);
+}
+
 /* Steps / Evolution Grid */
 .steps-grid {
   display: grid;
@@ -746,20 +782,26 @@ html.theme-transition::view-transition-new(root) { z-index: 9999; }
 .step-card {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: var(--radius-xl);
-  padding: var(--space-300);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-200);
   display: grid;
   gap: var(--space-100);
   align-content: start;
 }
+.step-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-100);
+}
 .step-num {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: var(--radius-full);
   background: var(--brand);
   color: var(--brand-ink);
   display: grid;
   place-items: center;
+  flex-shrink: 0;
 }
 .step-card.is-last .step-num {
   background: var(--ink);
@@ -769,12 +811,12 @@ html.theme-transition::view-transition-new(root) { z-index: 9999; }
   color: var(--brand);
 }
 
-/* Split Panels (Certificate Validation & Connect With Us: Nested radius 16px outer -> 8px inner when padding 24px? 24 - 16 = 8px) */
+/* Split Panels (Nested radius: 24px outer, 16px pad -> 8px inner) */
 .split-card {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: var(--radius-xl);
-  padding: var(--space-300);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-200);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-300);
@@ -783,6 +825,7 @@ html.theme-transition::view-transition-new(root) { z-index: 9999; }
 .split-info {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: var(--space-300);
   padding: var(--space-200);
 }
@@ -933,7 +976,8 @@ html.theme-transition::view-transition-new(root) { z-index: 9999; }
 
 /* Footer */
 .site-footer {
-  background: var(--surface);
+  background: var(--bg);
+  border-top: 1px solid var(--line);
   padding-top: var(--space-800);
   padding-bottom: var(--space-500);
 }
@@ -1163,6 +1207,18 @@ html.theme-transition::view-transition-new(root) { z-index: 9999; }
 
 /* Responsive (390px clean check) */
 @media (max-width: 960px) {
+  .nav,
+  .sk-hide-mobile {
+    display: none;
+  }
+  .menu-toggle {
+    display: grid;
+  }
+  .header {
+    width: 100%;
+    justify-content: space-between;
+    gap: var(--space-100);
+  }
   .hero-grid,
   .split-card {
     grid-template-columns: 1fr;
@@ -1172,7 +1228,12 @@ html.theme-transition::view-transition-new(root) { z-index: 9999; }
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .steps-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+  }
+  .spec-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-200);
+    align-items: start;
   }
 }
 
@@ -1180,19 +1241,12 @@ html.theme-transition::view-transition-new(root) { z-index: 9999; }
   .heading-1 { font-size: 36px; line-height: 40px; }
   .heading-2 { font-size: 30px; line-height: 36px; }
   .heading-3 { font-size: 24px; line-height: 32px; }
-  .nav { display: none; }
-  .menu-toggle { display: grid; }
   .container { padding-inline: var(--space-200); }
   .section { padding-block: var(--space-600); }
+  .tagline-section { padding-block: var(--space-700); }
   .grid-3,
-  .grid-4,
-  .steps-grid {
+  .grid-4 {
     grid-template-columns: 1fr;
-  }
-  .header {
-    width: 100%;
-    justify-content: space-between;
-    gap: var(--space-100);
   }
 }
 

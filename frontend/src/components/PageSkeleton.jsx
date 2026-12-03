@@ -8,8 +8,8 @@ export default function PageSkeleton() {
             <div className="sk-box" style={{ width: 120, height: 16 }} />
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <div className="sk-box sk-pill" style={{ width: 64, height: 24 }} />
-            <div className="sk-box sk-pill" style={{ width: 80, height: 24 }} />
+            <div className="sk-box sk-pill sk-hide-mobile" style={{ width: 64, height: 24 }} />
+            <div className="sk-box sk-pill sk-hide-mobile" style={{ width: 80, height: 24 }} />
             <div className="sk-box sk-circle" style={{ width: 40, height: 40 }} />
             <div className="sk-box" style={{ width: 80, height: 32 }} />
           </div>

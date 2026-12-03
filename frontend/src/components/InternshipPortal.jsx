@@ -138,7 +138,7 @@ export default function InternshipPortal() {
   });
 
   return (
-    <section id="internships" className="section alt">
+    <section id="internships" className="section">
       <div className="container">
         <div className="section-head reveal">
           <h2 className="heading-2">Internship portal</h2>

@@ -36,9 +36,9 @@ export default function HeroSection() {
             </span>
 
             <h1 className="heading-1 hero-heading">
-              Applied AI systems for finance.
+              AI for finance.
               <br />
-              Real engineering for talent.
+              Built for talent.
             </h1>
 
             <p className="body-3 hero-sub">

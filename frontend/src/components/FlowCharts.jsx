@@ -22,8 +22,10 @@ function StepGrid({ id, data }) {
           key={title}
           className={`step-card${i === data.length - 1 ? ' is-last' : ''}`}
         >
-          <div className="step-num caption-3">{i + 1}</div>
-          <span className="caption-3 step-era">{era}</span>
+          <div className="step-head">
+            <div className="step-num caption-3">{i + 1}</div>
+            <span className="caption-3 step-era">{era}</span>
+          </div>
           <h4 className="title-3">{title}</h4>
           <p className="body-6 card-mute">{desc}</p>
         </div>
@@ -34,7 +36,7 @@ function StepGrid({ id, data }) {
 
 export function AIEvolution() {
   return (
-    <section id="evolution" className="section">
+    <section id="evolution" className="section alt">
       <div className="container">
         <div className="section-head reveal">
           <h2 className="heading-2">How modern AI systems came to be</h2>
