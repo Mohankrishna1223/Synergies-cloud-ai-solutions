@@ -7,7 +7,7 @@ const FLOW_DATA = [
 ];
 
 const JOURNEY_DATA = [
-  ['Step 1', 'Apply free', 'Submit your profile at zero cost'],
+  ['Step 1', 'Apply', 'Submit your profile for cohort review'],
   ['Step 2', 'Learn', 'Complete structured mentor led tracks'],
   ['Step 3', 'Build', 'Ship code on real company deliverables'],
   ['Step 4', 'Intern', 'Join active Synergy delivery squads'],

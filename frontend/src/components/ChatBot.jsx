@@ -10,7 +10,7 @@ const FAQ = {
   'Which tech stack do you use?':
     'React frontends, Python FastAPI services, and AWS cloud infrastructure including DynamoDB.',
   'How do I apply?':
-    'Choose a role in the Internship Portal and select Apply now to submit your details with zero fee.',
+    'Open Internships in the top menu, choose a role, and select Apply now to submit your profile.',
 };
 
 export default function ChatBot({ open, onClose }) {

@@ -306,7 +306,7 @@ export default function InternshipPortal({ onBack }) {
                   </div>
 
                   <div className="job-footer">
-                    <span className="tag caption-3">Free to apply</span>
+                    <span className="tag caption-3">Cohort program</span>
                     <button
                       type="button"
                       className="btn solid button-sm"
@@ -338,7 +338,7 @@ export default function InternshipPortal({ onBack }) {
                 <h3 id="apply-modal-title" className="heading-6">
                   Apply for {selectedRole}
                 </h3>
-                <p className="caption-2 card-mute">Zero fee application</p>
+                <p className="caption-2 card-mute">Submit your profile for review</p>
               </div>
               <button
                 type="button"

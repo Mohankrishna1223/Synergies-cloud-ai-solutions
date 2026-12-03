@@ -17,10 +17,10 @@ import FAQSection            from './components/FAQSection';
 import Footer                from './components/Footer';
 import ChatBot               from './components/ChatBot';
 
-const SECTION_IDS = ['bfsi', 'insights', 'certificates', 'community', 'faq'];
+const SECTION_IDS = ['bfsi', 'insights', 'community', 'faq'];
 
 function isInternshipsRoute() {
-  return window.location.hash === '#internships';
+  return window.location.hash === '#internships' || window.location.hash === '#certificates';
 }
 
 function useReveal(isLoading, view) {
@@ -84,7 +84,14 @@ export default function App() {
       const nextView = isInternshipsRoute() ? 'internships' : 'home';
       setView(nextView);
       if (nextView === 'internships') {
-        window.scrollTo({ top: 0, behavior: 'auto' });
+        const targetId = window.location.hash.replace('#', '');
+        if (targetId === 'certificates') {
+          requestAnimationFrame(() => {
+            document.getElementById('certificates')?.scrollIntoView({ behavior: 'smooth' });
+          });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
       } else {
         const targetId = window.location.hash.replace('#', '');
         if (targetId) {
@@ -179,7 +186,10 @@ export default function App() {
 
       <main id="main-content">
         {view === 'internships' ? (
-          <InternshipPortal onBack={goHome} />
+          <>
+            <InternshipPortal onBack={goHome} />
+            <CertificateValidation />
+          </>
         ) : (
           <>
             <HeroSection />
@@ -188,7 +198,6 @@ export default function App() {
             <TaglineReveal />
             <AppliedAI />
             <AIEvolution />
-            <CertificateValidation />
             <Community />
             <FAQSection />
           </>

@@ -937,13 +937,13 @@ html.theme-transition::view-transition-new(root) { z-index: 9999; }
   color: #ffffff;
 }
 [data-theme="dark"] .connect-panel {
-  background: #1F1F1F;
+  background: #181818;
 }
 [data-theme="dark"] .connect-panel .split-form-box {
-  background: #272727;
+  background: #1F1F1F;
 }
 [data-theme="dark"] .connect-panel .form-input {
-  background: #181818;
+  background: #272727;
 }
 .connect-panel .card-mute,
 .connect-panel .detail-label,
@@ -985,7 +985,7 @@ html.theme-transition::view-transition-new(root) { z-index: 9999; }
 
 /* Footer */
 .site-footer {
-  background: var(--surface);
+  background: var(--bg);
   border-top: 1px solid var(--line);
   padding-top: var(--space-800);
   padding-bottom: var(--space-500);

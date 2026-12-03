@@ -1,8 +1,8 @@
 const PORTAL_METRICS = [
-  { value: '0 INR', label: 'Internship application fee' },
   { value: '6', label: 'BFSI workflow modules' },
+  { value: '3', label: 'Applied AI architecture pillars' },
   { value: '5', label: 'Structured internship stages' },
-  { value: 'AWS', label: 'DynamoDB credential registry' },
+  { value: 'AWS', label: 'Cloud deployment infrastructure' },
 ];
 
 export default function Stats() {

@@ -8,7 +8,7 @@ const LEGAL_COPY = {
   },
   terms: {
     title: 'Terms of use',
-    body: 'This portal provides information on Synergy Cloud AI Solutions services, open engineering internships, and credential verification. Internship applications carry zero fees. Verification results reflect active records stored in the Synergy registry.',
+    body: 'This portal provides information on Synergy Cloud AI Solutions services, engineering internships, and credential verification. Program enrollment terms and cohort schedules are shared directly during applicant review. Verification results reflect active records stored in the Synergy registry.',
   },
 };
 
@@ -161,7 +161,6 @@ export default function Footer() {
             <a className="footer-link-btn caption-2" href="#bfsi">BFSI</a>
             <a className="footer-link-btn caption-2" href="#insights">Applied AI</a>
             <a className="footer-link-btn caption-2" href="#internships">Internships</a>
-            <a className="footer-link-btn caption-2" href="#certificates">Verify</a>
             <a className="footer-link-btn caption-2" href="#faq">FAQ</a>
             <button
               type="button"

@@ -3,8 +3,8 @@ import PortalIcon from './Icons';
 
 const FAQS = [
   {
-    q: 'Are there any fees to apply for an internship?',
-    a: 'No. Every internship track at Synergy Cloud AI Solutions is free to apply for and free to complete.',
+    q: 'How are internship cohorts structured?',
+    a: 'Cohorts follow five structured stages from application review and mentor led onboarding through live engineering delivery.',
   },
   {
     q: 'What kind of projects do interns work on?',
@@ -12,7 +12,7 @@ const FAQS = [
   },
   {
     q: 'How can employers verify a Synergy certificate?',
-    a: 'Employers and institutions can enter the Student ID and full name in the Certificate Verification section on this page to check the live registry status.',
+    a: 'Open the Internships page from the top navigation menu and use the Certificate Validation section to check the live registry status.',
   },
   {
     q: 'Which BFSI workflows do your enterprise systems support?',
@@ -32,7 +32,7 @@ export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section id="faq" className="section">
+    <section id="faq" className="section alt">
       <div className="container">
         <div className="section-head reveal">
           <h2 className="heading-2">Frequently asked questions</h2>

@@ -17,7 +17,7 @@ const SHOWCASE_FRAMES = [
   {
     img: '/slides/slide3.jpg',
     label: 'Talent',
-    caption: 'Structured engineering mentorship with zero fees',
+    caption: 'Structured engineering mentorship and delivery',
     alt: 'Software engineering interns collaborating on client projects',
   },
 ];
@@ -44,7 +44,7 @@ export default function HeroSection() {
             <p className="body-3 hero-sub">
               Synergy Cloud AI Solutions builds retrieval and automation workflows for banking,
               insurance, and capital markets while training engineering interns on live client
-              delivery with zero application fees.
+              delivery.
             </p>
 
             <div className="hero-cta">
@@ -60,15 +60,15 @@ export default function HeroSection() {
             <div className="hero-proof caption-1">
               <span className="proof-pill">
                 <span className="proof-dot" aria-hidden="true" />
-                Zero application fee
+                Enterprise BFSI architecture
               </span>
               <span className="proof-pill">
                 <span className="proof-dot" aria-hidden="true" />
-                Live credential verification
+                Structured mentor reviews
               </span>
               <span className="proof-pill">
                 <span className="proof-dot" aria-hidden="true" />
-                Mentor reviewed delivery
+                AWS cloud delivery
               </span>
             </div>
           </div>

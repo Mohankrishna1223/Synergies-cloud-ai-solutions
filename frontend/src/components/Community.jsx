@@ -14,8 +14,8 @@ const CARDS = [
   },
   {
     icon: 'award',
-    t: 'Zero cost applications',
-    d: 'Every student can apply to open internship tracks with no registration fee.',
+    t: 'Cohort selection',
+    d: 'Applicants are evaluated on engineering fundamentals and matched with mentor led tracks.',
   },
   {
     icon: 'users',
@@ -26,7 +26,7 @@ const CARDS = [
 
 export default function Community() {
   return (
-    <section id="community" className="section alt">
+    <section id="community" className="section">
       <div className="container">
         <div className="section-head reveal">
           <h2 className="heading-2">Built with the community</h2>

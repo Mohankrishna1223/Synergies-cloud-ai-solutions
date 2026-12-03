@@ -4,7 +4,6 @@ const NAV_ITEMS = [
   { id: 'bfsi', label: 'BFSI' },
   { id: 'insights', label: 'Applied AI' },
   { id: 'internships', label: 'Internships' },
-  { id: 'certificates', label: 'Verify' },
   { id: 'community', label: 'Community' },
   { id: 'faq', label: 'FAQ' },
 ];
