@@ -1,5 +1,13 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import PortalIcon from './Icons';
+import { TextEffect, TextLoop, EASE_BASE } from './MotionPrimitives';
+
+const EYEBROW_LOOP = [
+  'BFSI Engineering Portal',
+  'Cloud and Retrieval Systems',
+  'Structured Mentorship Tracks',
+];
 
 const SHOWCASE_FRAMES = [
   {
@@ -32,22 +40,29 @@ export default function HeroSection() {
         <div className="hero-grid">
           <div className="hero-copy">
             <span className="hero-eyebrow caption-3">
-              BFSI Engineering and Internship Portal
+              <TextLoop items={EYEBROW_LOOP} />
             </span>
 
-            <h1 className="heading-1 hero-heading">
-              AI for finance.
+            <h1 className="heading-1" style={{ maxWidth: 680 }}>
+              <TextEffect as="span" className="hero-heading" inView={false} stagger={0.06}>
+                AI for finance.
+              </TextEffect>
               <br />
-              Built for talent.
+              <TextEffect as="span" className="hero-heading" inView={false} delay={0.18} stagger={0.06}>
+                Built for talent.
+              </TextEffect>
             </h1>
 
-            <p className="body-3 hero-sub">
-              Synergy Cloud AI Solutions builds retrieval and automation workflows for banking,
-              insurance, and capital markets while training engineering interns on live client
-              delivery.
-            </p>
+            <TextEffect as="p" className="body-3 hero-sub" inView={false} delay={0.28} stagger={0.018}>
+              Synergy Cloud AI Solutions builds retrieval and automation workflows for banking, insurance, and capital markets while training engineering interns on live client delivery.
+            </TextEffect>
 
-            <div className="hero-cta">
+            <motion.div
+              className="hero-cta"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.45, ease: EASE_BASE }}
+            >
               <a href="#bfsi" className="btn solid button-md">
                 Explore BFSI solutions
                 <PortalIcon name="arrow-right" size={16} />
@@ -55,9 +70,14 @@ export default function HeroSection() {
               <a href="#internships" className="btn button-md">
                 View open internships
               </a>
-            </div>
+            </motion.div>
 
-            <div className="hero-proof caption-1">
+            <motion.div
+              className="hero-proof caption-1"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.55, ease: EASE_BASE }}
+            >
               <span className="proof-pill">
                 <span className="proof-dot" aria-hidden="true" />
                 Enterprise BFSI architecture
@@ -70,33 +90,69 @@ export default function HeroSection() {
                 <span className="proof-dot" aria-hidden="true" />
                 AWS cloud delivery
               </span>
-            </div>
+            </motion.div>
           </div>
 
-          <div className="hero-visual-frame">
+          <motion.div
+            className="hero-visual-frame"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2, ease: EASE_BASE }}
+          >
             <div className="hero-image-box">
-              <img src={current.img} alt={current.alt} loading="eager" />
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={current.img}
+                  src={current.img}
+                  alt={current.alt}
+                  loading="eager"
+                  initial={{ opacity: 0, scale: 1.02 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.4, ease: EASE_BASE }}
+                />
+              </AnimatePresence>
             </div>
             <div className="hero-visual-bar">
-              <span className="caption-2" style={{ color: 'var(--mute)' }}>
-                {current.caption}
-              </span>
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={current.caption}
+                  className="caption-2"
+                  style={{ color: 'var(--mute)' }}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.3, ease: EASE_BASE }}
+                >
+                  {current.caption}
+                </motion.span>
+              </AnimatePresence>
               <div className="hero-visual-tabs" role="tablist" aria-label="Portal highlights">
-                {SHOWCASE_FRAMES.map((frame, idx) => (
-                  <button
-                    key={frame.label}
-                    type="button"
-                    role="tab"
-                    aria-selected={activeFrame === idx}
-                    className={`visual-tab caption-3${activeFrame === idx ? ' is-active' : ''}`}
-                    onClick={() => setActiveFrame(idx)}
-                  >
-                    {frame.label}
-                  </button>
-                ))}
+                {SHOWCASE_FRAMES.map((frame, idx) => {
+                  const isActive = activeFrame === idx;
+                  return (
+                    <button
+                      key={frame.label}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`visual-tab caption-3${isActive ? ' is-active' : ''}`}
+                      onClick={() => setActiveFrame(idx)}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="hero-tab-pill"
+                          className="visual-tab-pill"
+                          transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                        />
+                      )}
+                      <span style={{ position: 'relative', zIndex: 1 }}>{frame.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

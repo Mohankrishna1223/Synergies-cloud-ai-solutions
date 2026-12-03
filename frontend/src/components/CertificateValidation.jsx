@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import PortalIcon from './Icons';
 import { API_BASE } from '../config';
+import { TextEffect, EASE_BASE } from './MotionPrimitives';
 
 export default function CertificateValidation() {
   const [studentId, setStudentId] = useState('');
@@ -65,9 +67,11 @@ export default function CertificateValidation() {
   return (
     <section id="certificates" className="section alt">
       <div className="container">
-        <div className="section-head reveal">
-          <h2 className="heading-2">Certificate validation</h2>
-          <p className="body-3 section-sub">
+        <div className="section-head">
+          <TextEffect as="h2" className="heading-2" stagger={0.05}>
+            Certificate validation
+          </TextEffect>
+          <p className="body-3 section-sub reveal">
             Verify internship and training credentials issued by Synergy Cloud AI Solutions.
           </p>
         </div>
@@ -119,8 +123,16 @@ export default function CertificateValidation() {
           </div>
 
           <div className="split-form-box">
+            <AnimatePresence mode="wait">
             {!result ? (
-              <>
+              <motion.div
+                key="verify-form"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25, ease: EASE_BASE }}
+                style={{ display: 'grid', gap: 'var(--space-200)' }}
+              >
                 <div style={{ display: 'grid', gap: 4 }}>
                   <h4 className="heading-6">Enter certificate details</h4>
                   <p className="body-6 card-mute">
@@ -172,9 +184,16 @@ export default function CertificateValidation() {
                     </button>
                   </div>
                 </form>
-              </>
+              </motion.div>
             ) : (
-              <div className="form-stack">
+              <motion.div
+                key="verify-result"
+                className="form-stack"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25, ease: EASE_BASE }}
+              >
                 <div className="inline-alert is-success caption-1">
                   <PortalIcon name="check-circle" size={16} />
                   <span>{result.message}</span>
@@ -220,8 +239,9 @@ export default function CertificateValidation() {
                     Verify another certificate
                   </button>
                 </div>
-              </div>
+              </motion.div>
             )}
+            </AnimatePresence>
           </div>
         </div>
       </div>

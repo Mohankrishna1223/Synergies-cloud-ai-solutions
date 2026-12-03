@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import PortalIcon from './Icons';
 import { API_BASE } from '../config';
+import { EASE_BASE } from './MotionPrimitives';
 
 const FAQ = {
   'What internships are open?':
@@ -71,50 +73,63 @@ export default function ChatBot({ open, onClose }) {
         <PortalIcon name={open ? 'close' : 'message-square'} size={20} />
       </button>
 
-      <div
-        id="chat"
-        className={`chat-panel${open ? ' open' : ''}`}
-        role="dialog"
-        aria-label="Synergy AI assistant"
-        aria-hidden={!open}
-      >
-        <div className="ch">
-          <span className="title-4">Synergy AI</span>
-          <button type="button" onClick={onClose} aria-label="Close assistant">
-            <PortalIcon name="close" size={18} />
-          </button>
-        </div>
-
-        <div className="msgs" ref={msgsRef}>
-          {msgs.map((m, i) => (
-            <div key={i} className={`msg body-6 ${m.c}`}>
-              {m.t}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="chat"
+            className="chat-panel open"
+            role="dialog"
+            aria-label="Synergy AI assistant"
+            initial={{ opacity: 0, y: 16, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.97 }}
+            transition={{ duration: 0.28, ease: EASE_BASE }}
+          >
+            <div className="ch">
+              <span className="title-4">Synergy AI</span>
+              <button type="button" onClick={onClose} aria-label="Close assistant">
+                <PortalIcon name="close" size={18} />
+              </button>
             </div>
-          ))}
-        </div>
 
-        <div className="qs-list">
-          {Object.keys(FAQ).map((q) => (
-            <button key={q} type="button" className="caption-2" onClick={() => ask(q)}>
-              {q}
-            </button>
-          ))}
-        </div>
+            <div className="msgs" ref={msgsRef}>
+              {msgs.map((m, i) => (
+                <motion.div
+                  key={i}
+                  className={`msg body-6 ${m.c}`}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.22, ease: EASE_BASE }}
+                >
+                  {m.t}
+                </motion.div>
+              ))}
+            </div>
 
-        <div className="cin">
-          <input
-            className="body-6"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && send()}
-            placeholder="Ask a question"
-            aria-label="Ask a question"
-          />
-          <button type="button" onClick={send} aria-label="Send message">
-            <PortalIcon name="send" size={16} />
-          </button>
-        </div>
-      </div>
+            <div className="qs-list">
+              {Object.keys(FAQ).map((q) => (
+                <button key={q} type="button" className="caption-2" onClick={() => ask(q)}>
+                  {q}
+                </button>
+              ))}
+            </div>
+
+            <div className="cin">
+              <input
+                className="body-6"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && send()}
+                placeholder="Ask a question"
+                aria-label="Ask a question"
+              />
+              <button type="button" onClick={send} aria-label="Send message">
+                <PortalIcon name="send" size={16} />
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { flushSync } from 'react-dom';
+import { MotionConfig, AnimatePresence, motion } from 'motion/react';
 import './index.css';
 
 import Header                from './components/Header';
@@ -10,14 +11,16 @@ import BFSISection           from './components/BFSISection';
 import TaglineReveal         from './components/TaglineReveal';
 import AppliedAI             from './components/AppliedAI';
 import { AIEvolution }       from './components/FlowCharts';
-import InternshipPortal      from './components/InternshipPortal';
 import CertificateValidation from './components/CertificateValidation';
+import InternshipPortal      from './components/InternshipPortal';
 import Community             from './components/Community';
 import FAQSection            from './components/FAQSection';
 import Footer                from './components/Footer';
 import ChatBot               from './components/ChatBot';
+import MobileDock            from './components/MobileDock';
+import { EASE_BASE }         from './components/MotionPrimitives';
 
-const SECTION_IDS = ['bfsi', 'insights', 'community', 'faq'];
+const SECTION_IDS = ['top', 'bfsi', 'insights', 'community', 'faq', 'connect'];
 
 function isInternshipsRoute() {
   return window.location.hash === '#internships' || window.location.hash === '#certificates';
@@ -42,7 +45,7 @@ function useReveal(isLoading, view) {
 }
 
 function useActiveSection(isLoading, view) {
-  const [active, setActive] = useState('bfsi');
+  const [active, setActive] = useState('top');
 
   useEffect(() => {
     if (isLoading) return;
@@ -106,7 +109,7 @@ export default function App() {
   }, []);
 
   const goHome = () => {
-    if (window.location.hash === '#internships') {
+    if (window.location.hash === '#internships' || window.location.hash === '#certificates') {
       window.location.hash = '#top';
     }
     setView('home');
@@ -177,36 +180,58 @@ export default function App() {
   }
 
   return (
-    <div>
-      <a href="#main-content" className="skip-link button-sm">
-        Skip to content
-      </a>
+    <MotionConfig reducedMotion="user">
+      <div>
+        <a href="#main-content" className="skip-link button-sm">
+          Skip to content
+        </a>
 
-      <Header theme={theme} toggleTheme={toggleTheme} activeSection={activeSection} />
+        <Header theme={theme} toggleTheme={toggleTheme} activeSection={activeSection} />
 
-      <main id="main-content">
-        {view === 'internships' ? (
-          <>
-            <InternshipPortal onBack={goHome} />
-            <CertificateValidation />
-          </>
-        ) : (
-          <>
-            <HeroSection />
-            <Stats />
-            <BFSISection />
-            <TaglineReveal />
-            <AppliedAI />
-            <AIEvolution />
-            <Community />
-            <FAQSection />
-          </>
-        )}
-      </main>
+        <main id="main-content">
+          <AnimatePresence mode="wait">
+            {view === 'internships' ? (
+              <motion.div
+                key="internships-view"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.35, ease: EASE_BASE }}
+              >
+                <InternshipPortal onBack={goHome} />
+                <CertificateValidation />
+              </motion.div>
+            ) : (
+              <motion.div
+                key="home-view"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.35, ease: EASE_BASE }}
+              >
+                <HeroSection />
+                <Stats />
+                <BFSISection />
+                <TaglineReveal />
+                <AppliedAI />
+                <AIEvolution />
+                <Community />
+                <FAQSection />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </main>
 
-      <Footer />
+        <Footer />
 
-      <ChatBot open={chatOpen} onClose={() => setChatOpen((o) => !o)} />
-    </div>
+        <MobileDock
+          activeSection={activeSection}
+          theme={theme}
+          toggleTheme={toggleTheme}
+        />
+
+        <ChatBot open={chatOpen} onClose={() => setChatOpen((o) => !o)} />
+      </div>
+    </MotionConfig>
   );
 }

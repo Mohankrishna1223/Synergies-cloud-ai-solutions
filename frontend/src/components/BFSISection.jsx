@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import PortalIcon from './Icons';
 import { API_BASE } from '../config';
+import { TextEffect, EASE_BASE } from './MotionPrimitives';
 
 const ICON_BY_TITLE = {
   'Loan Origination AI': 'bank',
@@ -43,44 +45,67 @@ export default function BFSISection() {
   return (
     <section id="bfsi" className="section">
       <div className="container">
-        <div className="section-head reveal">
-          <h2 className="heading-2">BFSI solutions</h2>
-          <p className="body-3 section-sub">
+        <div className="section-head">
+          <TextEffect as="h2" className="heading-2" stagger={0.05}>
+            BFSI solutions
+          </TextEffect>
+          <p className="body-3 section-sub reveal">
             Operational AI systems built for banking, financial services, and insurance workflows.
           </p>
         </div>
 
         <div className="filters reveal">
           <div className="chip-group" role="group" aria-label="Filter BFSI solutions by domain">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                className={`chip button-sm${active === cat ? ' on' : ''}`}
-                onClick={() => setActive(cat)}
-              >
-                {cat}
-              </button>
-            ))}
+            {CATEGORIES.map((cat) => {
+              const isSelected = active === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  className={`chip button-sm${isSelected ? ' on' : ''}`}
+                  onClick={() => setActive(cat)}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="bfsi-filter-pill"
+                      className="chip-active-pill"
+                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                    />
+                  )}
+                  <span style={{ position: 'relative', zIndex: 1 }}>{cat}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        <div className="grid-3 reveal">
-          {filtered.map((x, i) => (
-            <div className="card" key={x.t || i}>
-              <div className="card-body">
-                <div className="ico">
-                  <PortalIcon name={x.icon || ICON_BY_TITLE[x.t] || 'shield-check'} />
+        <motion.div className="grid-3" layout>
+          <AnimatePresence mode="popLayout">
+            {filtered.map((x, i) => (
+              <motion.div
+                className="card"
+                key={x.t || i}
+                layout
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.4, ease: EASE_BASE }}
+                whileHover={{ y: -4 }}
+              >
+                <div className="card-body">
+                  <div className="ico">
+                    <PortalIcon name={x.icon || ICON_BY_TITLE[x.t] || 'shield-check'} />
+                  </div>
+                  <h3 className="title-2">{x.t}</h3>
+                  <p className="body-6 card-mute">{x.d}</p>
                 </div>
-                <h3 className="title-2">{x.t}</h3>
-                <p className="body-6 card-mute">{x.d}</p>
-              </div>
-              <div>
-                <span className="tag caption-3">{x.c}</span>
-              </div>
-            </div>
-          ))}
-        </div>
+                <div>
+                  <span className="tag caption-3">{x.c}</span>
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );

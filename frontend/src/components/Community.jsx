@@ -1,5 +1,6 @@
 import { StudentJourney } from './FlowCharts';
 import PortalIcon from './Icons';
+import { TextEffect, AnimatedStagger, AnimatedItem } from './MotionPrimitives';
 
 const CARDS = [
   {
@@ -28,17 +29,19 @@ export default function Community() {
   return (
     <section id="community" className="section">
       <div className="container">
-        <div className="section-head reveal">
-          <h2 className="heading-2">Built with the community</h2>
-          <p className="body-3 section-sub">
+        <div className="section-head">
+          <TextEffect as="h2" className="heading-2" stagger={0.05}>
+            Built with the community
+          </TextEffect>
+          <p className="body-3 section-sub reveal">
             Synergy Cloud AI Solutions delivers enterprise software while training new engineers
             through an open internship program.
           </p>
         </div>
 
-        <div className="grid-4 reveal">
+        <AnimatedStagger className="grid-4">
           {CARDS.map((c) => (
-            <div className="card" key={c.t}>
+            <AnimatedItem className="card" key={c.t}>
               <div className="card-body">
                 <div className="ico">
                   <PortalIcon name={c.icon} />
@@ -46,9 +49,9 @@ export default function Community() {
                 <h3 className="title-2">{c.t}</h3>
                 <p className="body-6 card-mute">{c.d}</p>
               </div>
-            </div>
+            </AnimatedItem>
           ))}
-        </div>
+        </AnimatedStagger>
 
         <StudentJourney />
       </div>

@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import PortalIcon from './Icons';
 import { API_BASE } from '../config';
+import { TextEffect, EASE_BASE } from './MotionPrimitives';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -147,8 +149,10 @@ export default function InternshipPortal({ onBack }) {
             </button>
           </div>
         )}
-        <div className="section-head reveal">
-          <h1 className="heading-2">Internship portal</h1>
+        <div className="section-head">
+          <TextEffect as="h1" className="heading-2" inView={false} stagger={0.05}>
+            Internship portal
+          </TextEffect>
           <p className="body-3 section-sub">
             Search and filter open engineering roles across locations, experience levels, and tracks.
           </p>
@@ -322,17 +326,28 @@ export default function InternshipPortal({ onBack }) {
         </div>
       </div>
 
-      {selectedRole && (
-        <div
-          className="modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="apply-modal-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedRole(null);
-          }}
-        >
-          <div className="modal-card">
+      <AnimatePresence>
+        {selectedRole && (
+          <motion.div
+            className="modal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="apply-modal-title"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25, ease: EASE_BASE }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setSelectedRole(null);
+            }}
+          >
+            <motion.div
+              className="modal-card"
+              initial={{ opacity: 0, y: 16, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.97 }}
+              transition={{ duration: 0.3, ease: EASE_BASE }}
+            >
             <div className="modal-head">
               <div>
                 <h3 id="apply-modal-title" className="heading-6">
@@ -424,9 +439,10 @@ export default function InternshipPortal({ onBack }) {
                 </a>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

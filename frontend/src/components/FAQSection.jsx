@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import PortalIcon from './Icons';
+import { TextEffect, EASE_BASE } from './MotionPrimitives';
 
 const FAQS = [
   {
@@ -34,9 +36,11 @@ export default function FAQSection() {
   return (
     <section id="faq" className="section alt">
       <div className="container">
-        <div className="section-head reveal">
-          <h2 className="heading-2">Frequently asked questions</h2>
-          <p className="body-3 section-sub">
+        <div className="section-head">
+          <TextEffect as="h2" className="heading-2" stagger={0.05}>
+            Frequently asked questions
+          </TextEffect>
+          <p className="body-3 section-sub reveal">
             Clear answers about internship eligibility, enterprise delivery, and credential checks.
           </p>
         </div>
@@ -53,22 +57,27 @@ export default function FAQSection() {
                   onClick={() => setOpenIndex(isOpen ? -1 : idx)}
                 >
                   <span>{item.q}</span>
-                  <span
-                    style={{
-                      display: 'grid',
-                      placeItems: 'center',
-                      transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                      transition: 'transform 300ms cubic-bezier(0.22, 1, 0.36, 1)',
-                    }}
+                  <motion.span
+                    animate={{ rotate: isOpen ? 180 : 0 }}
+                    transition={{ duration: 0.3, ease: EASE_BASE }}
+                    style={{ display: 'grid', placeItems: 'center' }}
                   >
                     <PortalIcon name="chevron-down" size={18} />
-                  </span>
+                  </motion.span>
                 </button>
-                {isOpen && (
-                  <div className="faq-answer body-6">
-                    {item.a}
-                  </div>
-                )}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.25, ease: EASE_BASE }}
+                      className="faq-answer body-6"
+                    >
+                      {item.a}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}

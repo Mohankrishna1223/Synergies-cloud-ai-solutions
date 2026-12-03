@@ -1,4 +1,5 @@
 import PortalIcon from './Icons';
+import { TextEffect, AnimatedStagger, AnimatedItem } from './MotionPrimitives';
 
 const CARDS = [
   {
@@ -28,16 +29,18 @@ export default function AppliedAI() {
   return (
     <section id="insights" className="section">
       <div className="container">
-        <div className="section-head reveal">
-          <h2 className="heading-2">Applied AI architecture</h2>
-          <p className="body-3 section-sub">
+        <div className="section-head">
+          <TextEffect as="h2" className="heading-2" stagger={0.05}>
+            Applied AI architecture
+          </TextEffect>
+          <p className="body-3 section-sub reveal">
             Systems designed for deterministic auditability, low latency, and regulated environments.
           </p>
         </div>
 
-        <div className="spec-list reveal">
+        <AnimatedStagger className="spec-list">
           {CARDS.map((c) => (
-            <div className="spec-row" key={c.t}>
+            <AnimatedItem className="spec-row" key={c.t}>
               <div className="spec-index">
                 <PortalIcon name={c.icon} />
               </div>
@@ -51,9 +54,9 @@ export default function AppliedAI() {
               <div>
                 <span className="tag caption-3">{c.spec}</span>
               </div>
-            </div>
+            </AnimatedItem>
           ))}
-        </div>
+        </AnimatedStagger>
       </div>
     </section>
   );

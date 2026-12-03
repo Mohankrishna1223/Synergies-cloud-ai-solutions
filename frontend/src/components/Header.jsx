@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { motion } from 'motion/react';
 
 const NAV_ITEMS = [
   { id: 'bfsi', label: 'BFSI' },
@@ -47,16 +48,26 @@ export default function Header({ theme, toggleTheme, activeSection }) {
           </a>
 
           <nav className="nav" aria-label="Primary navigation">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className={`nav-link title-4${activeSection === item.id ? ' is-active' : ''}`}
-                aria-current={activeSection === item.id ? 'location' : undefined}
-              >
-                {item.label}
-              </a>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className={`nav-link title-4${isActive ? ' is-active' : ''}`}
+                  aria-current={isActive ? 'location' : undefined}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      className="nav-active-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    />
+                  )}
+                  <span style={{ position: 'relative', zIndex: 1 }}>{item.label}</span>
+                </a>
+              );
+            })}
           </nav>
 
           <div className="header-actions">
@@ -117,7 +128,7 @@ export default function Header({ theme, toggleTheme, activeSection }) {
           href="#connect"
           onClick={handleNavClick}
           className="mobile-nav-link heading-5"
-          style={{ '--delay': '360ms' }}
+          style={{ '--delay': '300ms' }}
           tabIndex={menuOpen ? 0 : -1}
         >
           Connect with us
