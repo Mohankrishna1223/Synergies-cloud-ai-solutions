@@ -4,21 +4,21 @@ import PortalIcon from './Icons';
 const SHOWCASE_FRAMES = [
   {
     img: '/slides/slide1.jpg',
-    label: 'Finance',
-    caption: 'Automated banking and underwriting pipelines',
-    alt: 'Enterprise engineers reviewing AI financial workflow architecture',
+    label: 'Cloud',
+    caption: 'Cloud architecture and workflow design',
+    alt: 'Two engineers reviewing a cloud architecture workflow diagram on a laptop',
   },
   {
     img: '/slides/slide2.jpg',
-    label: 'Banking',
-    caption: 'Credit scoring and claims automation systems',
-    alt: 'Financial services operations dashboard and cloud infrastructure',
+    label: 'Delivery',
+    caption: 'Code and architecture reviews for enterprise systems',
+    alt: 'Engineers discussing system architecture and source code at a workstation',
   },
   {
     img: '/slides/slide3.jpg',
     label: 'Talent',
-    caption: 'Structured engineering mentorship and delivery',
-    alt: 'Software engineering interns collaborating on client projects',
+    caption: 'Mentor guided engineering on live workflows',
+    alt: 'Senior engineer mentoring a developer on code and architecture at a desk',
   },
 ];
 
