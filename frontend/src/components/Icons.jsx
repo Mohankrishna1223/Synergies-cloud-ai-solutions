@@ -148,9 +148,20 @@ const ICON_PATHS = {
       <path d="M18 6 6 18M6 6l12 12" />
     </>
   ),
+  'chevron-down': (
+    <>
+      <path d="m6 9 6 6 6-6" />
+    </>
+  ),
+  'arrow-right': (
+    <>
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
+    </>
+  ),
 };
 
-export default function PortalIcon({ name, size = 22, className = '' }) {
+export default function PortalIcon({ name, size = 20, className = '' }) {
   const path = ICON_PATHS[name] || ICON_PATHS['shield-check'];
   return (
     <svg
@@ -159,7 +170,7 @@ export default function PortalIcon({ name, size = 22, className = '' }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.85"
+      strokeWidth="1.75"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"

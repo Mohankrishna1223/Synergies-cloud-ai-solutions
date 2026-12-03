@@ -1,50 +1,31 @@
-import { useEffect, useRef } from 'react';
-
 const FLOW_DATA = [
-  ['1950s–80s', 'Rules & Expert Systems', 'Hand-coded logic and statistics'],
-  ['1990s–2000s', 'Machine Learning', 'Models learn patterns from data'],
-  ['2012', 'Deep Learning', 'Neural networks excel at images and speech'],
-  ['2017', 'Transformers', 'Attention makes language modelling scale'],
-  ['2020+', 'Large Language Models', 'General models that follow instructions'],
-  ['2023+', 'RAG & Agents', 'Models grounded in private data, using tools'],
-  ['Today', 'Applied AI at Synergy', 'Production systems for BFSI workflows'],
+  ['1950s to 1980s', 'Rules and expert systems', 'Hand written logic and statistical scoring'],
+  ['1990s to 2000s', 'Machine learning', 'Models learn patterns directly from historical data'],
+  ['2012 to 2017', 'Deep neural networks', 'Attention architectures scale language understanding'],
+  ['2020 to 2023', 'Foundation models', 'General purpose reasoning across enterprise tasks'],
+  ['Today', 'Retrieval and agents', 'Systems grounded in private enterprise records'],
 ];
 
 const JOURNEY_DATA = [
-  ['Step 1', 'Apply free', 'Open to students at no cost'],
-  ['Step 2', 'Learn', 'Mentor-led structured tracks'],
-  ['Step 3', 'Build', 'Work on real company projects'],
-  ['Step 4', 'Intern', 'Join Synergy delivery teams'],
-  ['Step 5', 'Grow', 'Lead, mentor and give back'],
+  ['Step 1', 'Apply free', 'Submit your profile at zero cost'],
+  ['Step 2', 'Learn', 'Complete structured mentor led tracks'],
+  ['Step 3', 'Build', 'Ship code on real company deliverables'],
+  ['Step 4', 'Intern', 'Join active Synergy delivery squads'],
+  ['Step 5', 'Grow', 'Lead reviews and mentor new cohorts'],
 ];
 
-function FlowChart({ id, data, cols }) {
-  const ref = useRef(null);
-  useEffect(() => {
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { ref.current?.classList.add('in'); io.disconnect(); }
-    }, { threshold: 0.15 });
-    if (ref.current) io.observe(ref.current);
-    return () => io.disconnect();
-  }, []);
-
+function StepGrid({ id, data }) {
   return (
-    <div
-      id={id}
-      className="flow reveal"
-      ref={ref}
-      style={{ '--cols': cols }}
-    >
+    <div id={id} className="steps-grid reveal" style={{ '--cols': data.length }}>
       {data.map(([era, title, desc], i) => (
         <div
-          key={i}
-          className={`fn${i === data.length - 1 ? ' last' : ''}`}
-          style={{ '--i': i }}
+          key={title}
+          className={`step-card${i === data.length - 1 ? ' is-last' : ''}`}
         >
-          <div className="dot">{i + 1}</div>
-          <small>{era}</small>
-          <h4>{title}</h4>
-          <p>{desc}</p>
+          <div className="step-num caption-3">{i + 1}</div>
+          <span className="caption-3 step-era">{era}</span>
+          <h4 className="title-3">{title}</h4>
+          <p className="body-6 card-mute">{desc}</p>
         </div>
       ))}
     </div>
@@ -53,21 +34,30 @@ function FlowChart({ id, data, cols }) {
 
 export function AIEvolution() {
   return (
-    <section id="evolution" className="alt">
-      <h2 className="reveal">How modern AI systems came to be</h2>
-      <p className="sub reveal">From hand-written rules to systems that reason over your business data.</p>
-      <FlowChart id="flow" data={FLOW_DATA} cols={7} />
+    <section id="evolution" className="section">
+      <div className="container">
+        <div className="section-head reveal">
+          <h2 className="heading-2">How modern AI systems came to be</h2>
+          <p className="body-3 section-sub">
+            From static rule engines to systems that reason over verified business data.
+          </p>
+        </div>
+        <StepGrid id="flow" data={FLOW_DATA} />
+      </div>
     </section>
   );
 }
 
 export function StudentJourney() {
   return (
-    <>
-      <h3 className="reveal" style={{ margin: '44px 0 18px', padding: '0 5vw' }}>The student journey</h3>
-      <div style={{ padding: '0 5vw 20px' }}>
-        <FlowChart id="journey" data={JOURNEY_DATA} cols={5} />
+    <div style={{ marginTop: 'var(--space-600)' }}>
+      <div className="section-head reveal">
+        <h3 className="heading-4">The student journey</h3>
+        <p className="body-3 section-sub">
+          Five clear stages from open application to project delivery.
+        </p>
       </div>
-    </>
+      <StepGrid id="journey" data={JOURNEY_DATA} />
+    </div>
   );
 }

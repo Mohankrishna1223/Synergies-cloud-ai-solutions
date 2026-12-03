@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import PortalIcon from './Icons';
+import { API_BASE } from '../config';
 
 const ICON_BY_TITLE = {
   'Loan Origination AI': 'bank',
@@ -11,58 +12,75 @@ const ICON_BY_TITLE = {
 };
 
 const BFSI_DATA = [
-  { c: 'Banking',         icon: 'bank',         t: 'Loan Origination AI',    d: 'Automates document intake, KYC checks and credit pre-scoring.' },
-  { c: 'Banking',         icon: 'shield-card',  t: 'Fraud Detection',         d: 'Real-time anomaly detection on card and UPI transactions.' },
-  { c: 'Insurance',       icon: 'file-check',   t: 'Claims Automation',       d: 'Extracts, validates and routes claims with human-in-the-loop review.' },
-  { c: 'Insurance',       icon: 'trending-up',  t: 'Underwriting Assistant',  d: 'Risk summaries from policy documents using RAG.' },
-  { c: 'Capital Markets', icon: 'bar-chart',    t: 'Portfolio Insights',      d: 'Explainable analytics dashboards for advisors.' },
-  { c: 'Compliance',      icon: 'shield-check', t: 'Regulatory Monitor',      d: 'Tracks circulars and maps them to internal controls.' },
+  { c: 'Banking',         icon: 'bank',         t: 'Loan Origination AI',    d: 'Automates document intake, KYC checks, and credit scoring.' },
+  { c: 'Banking',         icon: 'shield-card',  t: 'Fraud Detection',        d: 'Continuous anomaly detection across card and UPI transactions.' },
+  { c: 'Insurance',       icon: 'file-check',   t: 'Claims Automation',      d: 'Extracts, validates, and routes claims with human review.' },
+  { c: 'Insurance',       icon: 'trending-up',  t: 'Underwriting Assistant', d: 'Risk summaries from policy documents using retrieval grounding.' },
+  { c: 'Capital Markets', icon: 'bar-chart',    t: 'Portfolio Insights',     d: 'Explainable analytics dashboards built for advisors.' },
+  { c: 'Compliance',      icon: 'shield-check', t: 'Regulatory Monitor',     d: 'Tracks regulatory circulars and maps them to internal controls.' },
 ];
 
-const CATEGORIES = ['All', ...new Set(BFSI_DATA.map(x => x.c))];
+const CATEGORIES = ['All', ...new Set(BFSI_DATA.map((x) => x.c))];
 
 export default function BFSISection() {
   const [active, setActive] = useState('All');
-  const [items, setItems] = useState([]);
+  const [items, setItems] = useState(BFSI_DATA);
 
   useEffect(() => {
-    // Try backend; fall back to static data
-    fetch('http://localhost:8000/api/bfsi')
-      .then(r => {
+    fetch(`${API_BASE}/api/bfsi`)
+      .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();
       })
-      .then(data => setItems(Array.isArray(data) ? data : BFSI_DATA))
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) setItems(data);
+      })
       .catch(() => setItems(BFSI_DATA));
   }, []);
 
-  const safeItems = Array.isArray(items) && items.length > 0 ? items : BFSI_DATA;
-  const filtered = active === 'All' ? safeItems : safeItems.filter(x => x && x.c === active);
+  const filtered = active === 'All' ? items : items.filter((x) => x && x.c === active);
 
   return (
-    <section id="bfsi">
-      <h2 className="reveal">BFSI Solutions</h2>
-      <p className="sub reveal">Production-grade AI for banking, financial services and insurance.</p>
-      <div className="filters reveal">
-        {CATEGORIES.map(cat => (
-          <button key={cat} className={`chip${active === cat ? ' on' : ''}`} onClick={() => setActive(cat)}>
-            {cat}
-          </button>
-        ))}
-      </div>
-      <div className="bfsi-flex">
-        {filtered.map((x, i) => (
-          <div className="card bfsi-card" key={i} style={{ animationDelay: `${i * 60}ms` }}>
-            <div>
-              <div className="ico">
-                <PortalIcon name={x.icon || ICON_BY_TITLE[x.t] || 'shield-check'} />
-              </div>
-              <h3>{x.t}</h3>
-              <p>{x.d}</p>
-            </div>
-            <span className="tag">{x.c}</span>
+    <section id="bfsi" className="section">
+      <div className="container">
+        <div className="section-head reveal">
+          <h2 className="heading-2">BFSI solutions</h2>
+          <p className="body-3 section-sub">
+            Operational AI systems built for banking, financial services, and insurance workflows.
+          </p>
+        </div>
+
+        <div className="filters reveal">
+          <div className="chip-group" role="group" aria-label="Filter BFSI solutions by domain">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className={`chip button-sm${active === cat ? ' on' : ''}`}
+                onClick={() => setActive(cat)}
+              >
+                {cat}
+              </button>
+            ))}
           </div>
-        ))}
+        </div>
+
+        <div className="grid-3 reveal">
+          {filtered.map((x, i) => (
+            <div className="card" key={x.t || i}>
+              <div className="card-body">
+                <div className="ico">
+                  <PortalIcon name={x.icon || ICON_BY_TITLE[x.t] || 'shield-check'} />
+                </div>
+                <h3 className="title-2">{x.t}</h3>
+                <p className="body-6 card-mute">{x.d}</p>
+              </div>
+              <div>
+                <span className="tag caption-3">{x.c}</span>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

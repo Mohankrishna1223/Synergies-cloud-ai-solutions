@@ -1,15 +1,22 @@
 import { useState, useRef, useEffect } from 'react';
 import PortalIcon from './Icons';
+import { API_BASE } from '../config';
 
 const FAQ = {
-  'What internships are open?': 'We have 8 sample roles open across AI, Backend, Frontend, Cloud, Analytics and Quality. Use the filters in the Internship Portal section.',
-  'What BFSI solutions do you offer?': 'Loan origination AI, fraud detection, claims automation, underwriting assistant, portfolio insights and a regulatory monitor.',
-  'Which tech stack do you use?': 'React frontends, Python FastAPI services, and AWS cloud. The database layer is configured per deployment.',
-  'How do I apply?': 'Pick a role in the Internship Portal and press Apply. Submissions connect to the FastAPI backend.',
+  'What internships are open?':
+    'Open roles are listed in the Internship Portal section above with search and location filters.',
+  'What BFSI solutions do you offer?':
+    'Loan origination, transaction anomaly detection, claims routing, underwriting summaries, portfolio insights, and regulatory tracking.',
+  'Which tech stack do you use?':
+    'React frontends, Python FastAPI services, and AWS cloud infrastructure including DynamoDB.',
+  'How do I apply?':
+    'Choose a role in the Internship Portal and select Apply now to submit your details with zero fee.',
 };
 
 export default function ChatBot({ open, onClose }) {
-  const [msgs, setMsgs] = useState([{ t: "Hi there, I'm Synergy AI. How can I help you today?", c: 'bot' }]);
+  const [msgs, setMsgs] = useState([
+    { t: 'Welcome to Synergy AI assistant. Ask a question or select a topic below.', c: 'bot' },
+  ]);
   const [input, setInput] = useState('');
   const msgsRef = useRef(null);
 
@@ -18,54 +25,92 @@ export default function ChatBot({ open, onClose }) {
   }, [msgs]);
 
   const ask = async (q) => {
-    setMsgs(m => [...m, { t: q, c: 'me' }]);
+    setMsgs((m) => [...m, { t: q, c: 'me' }]);
     try {
-      const res = await fetch('http://localhost:8000/api/chat', {
+      const res = await fetch(`${API_BASE}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: q }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      setTimeout(() => setMsgs(m => [...m, { t: data?.reply || FAQ[q] || 'Thanks for your message! A Synergy team member will follow up.', c: 'bot' }]), 400);
+      setMsgs((m) => [
+        ...m,
+        {
+          t:
+            data?.reply ||
+            FAQ[q] ||
+            'Your note has been logged. Reach out at askhr@synergycloudai.com for direct follow up.',
+          c: 'bot',
+        },
+      ]);
     } catch {
-      const reply = FAQ[q] || 'Thanks for your message! A Synergy team member will follow up.';
-      setTimeout(() => setMsgs(m => [...m, { t: reply, c: 'bot' }]), 400);
+      const reply =
+        FAQ[q] ||
+        'Reach our team directly at askhr@synergycloudai.com or via the Connect With Us form.';
+      setMsgs((m) => [...m, { t: reply, c: 'bot' }]);
     }
   };
 
   const send = () => {
-    if (input.trim()) { ask(input.trim()); setInput(''); }
+    if (input.trim()) {
+      ask(input.trim());
+      setInput('');
+    }
   };
 
   return (
     <>
-      <button id="fab" className="fab" aria-label="Open chat" onClick={onClose}>
-        <PortalIcon name="message-square" size={23} />
+      <button
+        id="fab"
+        type="button"
+        className="fab"
+        aria-label={open ? 'Close Synergy AI assistant' : 'Open Synergy AI assistant'}
+        onClick={onClose}
+      >
+        <PortalIcon name={open ? 'close' : 'message-square'} size={20} />
       </button>
-      <div id="chat" className={`chat-panel${open ? ' open' : ''}`} role="dialog" aria-label="Synergy AI chat">
+
+      <div
+        id="chat"
+        className={`chat-panel${open ? ' open' : ''}`}
+        role="dialog"
+        aria-label="Synergy AI assistant"
+        aria-hidden={!open}
+      >
         <div className="ch">
-          <span>Synergy AI</span>
-          <button onClick={onClose} aria-label="Close">
+          <span className="title-4">Synergy AI</span>
+          <button type="button" onClick={onClose} aria-label="Close assistant">
             <PortalIcon name="close" size={18} />
           </button>
         </div>
+
         <div className="msgs" ref={msgsRef}>
-          {msgs.map((m, i) => <div key={i} className={`msg ${m.c}`}>{m.t}</div>)}
-        </div>
-        <div className="qs-list">
-          {Object.keys(FAQ).map(q => (
-            <button key={q} onClick={() => ask(q)}>{q}</button>
+          {msgs.map((m, i) => (
+            <div key={i} className={`msg body-6 ${m.c}`}>
+              {m.t}
+            </div>
           ))}
         </div>
+
+        <div className="qs-list">
+          {Object.keys(FAQ).map((q) => (
+            <button key={q} type="button" className="caption-2" onClick={() => ask(q)}>
+              {q}
+            </button>
+          ))}
+        </div>
+
         <div className="cin">
           <input
+            className="body-6"
             value={input}
-            onChange={e => setInput(e.target.value)}
-            onKeyDown={e => e.key === 'Enter' && send()}
-            placeholder="Ask me anything"
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && send()}
+            placeholder="Ask a question"
+            aria-label="Ask a question"
           />
-          <button onClick={send} aria-label="Send">
+          <button type="button" onClick={send} aria-label="Send message">
             <PortalIcon name="send" size={16} />
           </button>
         </div>

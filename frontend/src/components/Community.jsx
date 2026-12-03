@@ -2,32 +2,56 @@ import { StudentJourney } from './FlowCharts';
 import PortalIcon from './Icons';
 
 const CARDS = [
-  { icon: 'layers', t: 'AI services',            d: 'Enterprise AI, RAG platforms and cloud engineering for BFSI clients.' },
-  { icon: 'rocket', t: 'Our own talent pipeline', d: 'Interns learn on live delivery work and grow into our teams.' },
-  { icon: 'award',  t: 'Free to apply',          d: 'Students can apply to any internship at no cost.' },
-  { icon: 'users',  t: 'Community building',     d: 'Mentoring, study circles and shared learning that lift everyone.' },
+  {
+    icon: 'layers',
+    t: 'AI engineering services',
+    d: 'Enterprise retrieval platforms and cloud engineering built for BFSI clients.',
+  },
+  {
+    icon: 'rocket',
+    t: 'Internal talent pipeline',
+    d: 'Interns contribute to active delivery workflows and grow into full engineering roles.',
+  },
+  {
+    icon: 'award',
+    t: 'Zero cost applications',
+    d: 'Every student can apply to open internship tracks with no registration fee.',
+  },
+  {
+    icon: 'users',
+    t: 'Mentoring circles',
+    d: 'Code reviews, architecture walkthroughs, and shared technical study groups.',
+  },
 ];
 
 export default function Community() {
   return (
-    <section id="community">
-      <h2 className="reveal">Built with the community</h2>
-      <p className="sub reveal">
-        Synergy Cloud AI Solutions delivers AI services to enterprises and grows its own engineers
-        through an internship program that is free to apply for.
-      </p>
-      <div className="grid reveal">
-        {CARDS.map((c, i) => (
-          <div className="card" key={i}>
-            <div className="ico">
-              <PortalIcon name={c.icon} />
+    <section id="community" className="section">
+      <div className="container">
+        <div className="section-head reveal">
+          <h2 className="heading-2">Built with the community</h2>
+          <p className="body-3 section-sub">
+            Synergy Cloud AI Solutions delivers enterprise software while training new engineers
+            through an open internship program.
+          </p>
+        </div>
+
+        <div className="grid-4 reveal">
+          {CARDS.map((c) => (
+            <div className="card" key={c.t}>
+              <div className="card-body">
+                <div className="ico">
+                  <PortalIcon name={c.icon} />
+                </div>
+                <h3 className="title-2">{c.t}</h3>
+                <p className="body-6 card-mute">{c.d}</p>
+              </div>
             </div>
-            <h3>{c.t}</h3>
-            <p>{c.d}</p>
-          </div>
-        ))}
+          ))}
+        </div>
+
+        <StudentJourney />
       </div>
-      <StudentJourney />
     </section>
   );
 }

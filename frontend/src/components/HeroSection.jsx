@@ -1,62 +1,104 @@
-import { useEffect, useRef } from 'react';
+import { useState } from 'react';
+import PortalIcon from './Icons';
 
-/* petal SVG builder */
-function buildPetals() {
-  let h = '';
-  for (let i = 0; i < 28; i++) {
-    const a = (i * 360) / 28;
-    const rx = 18 + (i % 7) * 2;
-    const op = (0.35 + (i / 28) * 0.6).toFixed(2);
-    h += `<ellipse cx="200" cy="105" rx="${rx}" ry="62" fill="url(#g)" opacity="${op}" transform="rotate(${a} 200 200)"/>`;
-  }
-  return h;
-}
+const SHOWCASE_FRAMES = [
+  {
+    img: '/slides/slide1.jpg',
+    label: 'Finance',
+    caption: 'Automated banking and underwriting pipelines',
+    alt: 'Enterprise engineers reviewing AI financial workflow architecture',
+  },
+  {
+    img: '/slides/slide2.jpg',
+    label: 'Banking',
+    caption: 'Credit scoring and claims automation systems',
+    alt: 'Financial services operations dashboard and cloud infrastructure',
+  },
+  {
+    img: '/slides/slide3.jpg',
+    label: 'Talent',
+    caption: 'Structured engineering mentorship with zero fees',
+    alt: 'Software engineering interns collaborating on client projects',
+  },
+];
 
 export default function HeroSection() {
-  const petalRef = useRef(null);
-
-  useEffect(() => {
-    if (petalRef.current) {
-      petalRef.current.innerHTML = buildPetals();
-    }
-  }, []);
+  const [activeFrame, setActiveFrame] = useState(0);
+  const current = SHOWCASE_FRAMES[activeFrame];
 
   return (
-    <div id="top" className="hero">
-      <div className="blob" style={{ width: 380, height: 380, background: '#00aeef', top: -80, left: -80 }} />
-      <div className="blob" style={{ width: 320, height: 320, background: '#ff7a3d', bottom: -60, right: '10%', animationDelay: '-5s' }} />
+    <section id="top" className="section hero-section">
+      <div className="container">
+        <div className="hero-grid">
+          <div className="hero-copy">
+            <span className="hero-eyebrow caption-3">
+              BFSI Engineering and Internship Portal
+            </span>
 
-      <div className="hero-text reveal in">
-        <h1>Building an <span>AI-native</span> future for finance and talent</h1>
-        <p>
-          Synergy Cloud AI Solutions embeds AI into banking, financial services and insurance workflows,
-          and grows the next generation of engineers through a structured internship program.
-        </p>
-        <div className="cta">
-          <a href="#bfsi"><button className="btn solid">Explore BFSI Solutions</button></a>
-          <a href="#internships"><button className="btn">Find an Internship</button></a>
+            <h1 className="heading-1 hero-heading">
+              Applied AI systems for finance.
+              <br />
+              Real engineering for talent.
+            </h1>
+
+            <p className="body-3 hero-sub">
+              Synergy Cloud AI Solutions builds retrieval and automation workflows for banking,
+              insurance, and capital markets while training engineering interns on live client
+              delivery with zero application fees.
+            </p>
+
+            <div className="hero-cta">
+              <a href="#bfsi" className="btn solid button-md">
+                Explore BFSI solutions
+                <PortalIcon name="arrow-right" size={16} />
+              </a>
+              <a href="#internships" className="btn button-md">
+                View open internships
+              </a>
+            </div>
+
+            <div className="hero-proof caption-1">
+              <span className="proof-pill">
+                <span className="proof-dot" aria-hidden="true" />
+                Zero application fee
+              </span>
+              <span className="proof-pill">
+                <span className="proof-dot" aria-hidden="true" />
+                Live credential verification
+              </span>
+              <span className="proof-pill">
+                <span className="proof-dot" aria-hidden="true" />
+                Mentor reviewed delivery
+              </span>
+            </div>
+          </div>
+
+          <div className="hero-visual-frame">
+            <div className="hero-image-box">
+              <img src={current.img} alt={current.alt} loading="eager" />
+            </div>
+            <div className="hero-visual-bar">
+              <span className="caption-2" style={{ color: 'var(--mute)' }}>
+                {current.caption}
+              </span>
+              <div className="hero-visual-tabs" role="tablist" aria-label="Portal highlights">
+                {SHOWCASE_FRAMES.map((frame, idx) => (
+                  <button
+                    key={frame.label}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeFrame === idx}
+                    className={`visual-tab caption-3${activeFrame === idx ? ' is-active' : ''}`}
+                    onClick={() => setActiveFrame(idx)}
+                  >
+                    {frame.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-
-      <svg className="orb" viewBox="0 0 400 400" aria-hidden="true">
-        <defs>
-          <linearGradient id="g" x1="0" x2="1">
-            <stop offset="0" stopColor="#ffb347"/>
-            <stop offset=".5" stopColor="#ff4d8d"/>
-            <stop offset="1" stopColor="#7b2ff7"/>
-          </linearGradient>
-        </defs>
-        <g className="petal" ref={petalRef}/>
-        <circle cx="200" cy="200" r="14" fill="#ffd36b"/>
-        <g className="ring">
-          <circle cx="200" cy="200" r="188" fill="none" stroke="#00aeef" strokeWidth="1.5" strokeDasharray="3 9"/>
-          <circle cx="200" cy="12" r="7" fill="#00aeef"/>
-        </g>
-        <g className="ring2">
-          <circle cx="200" cy="200" r="172" fill="none" stroke="#ff7a3d" strokeWidth="1" strokeDasharray="14 10" opacity=".7"/>
-          <circle cx="200" cy="372" r="5" fill="#ff7a3d"/>
-        </g>
-      </svg>
-    </div>
+    </section>
   );
 }

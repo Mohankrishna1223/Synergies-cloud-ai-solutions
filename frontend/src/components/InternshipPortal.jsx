@@ -1,42 +1,121 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+import PortalIcon from './Icons';
+import { API_BASE } from '../config';
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function InternshipPortal() {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState('');
   const [domain, setDomain] = useState('All');
   const [mode, setMode] = useState('All');
   const [query, setQuery] = useState('');
 
-  useEffect(() => {
-    fetch('http://localhost:8000/api/jobs')
-      .then(r => {
+  const [selectedRole, setSelectedRole] = useState(null);
+  const [applicantName, setApplicantName] = useState('');
+  const [applicantEmail, setApplicantEmail] = useState('');
+  const [applicantNote, setApplicantNote] = useState('');
+  const [applyStatus, setApplyStatus] = useState({ type: '', text: '' });
+  const [submitting, setSubmitting] = useState(false);
+
+  const loadJobs = useCallback(() => {
+    setLoading(true);
+    setFetchError('');
+    fetch(`${API_BASE}/api/jobs`)
+      .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();
       })
-      .then(data => {
+      .then((data) => {
         setJobs(Array.isArray(data) ? data : []);
         setLoading(false);
       })
       .catch(() => {
         setJobs([]);
+        setFetchError('Could not load open internships from the backend service.');
         setLoading(false);
       });
   }, []);
 
-  // Dynamically compute domains and modes from database items
-  const domains = ['All', ...new Set(jobs.map(x => (x.domain || x.d || '').trim()).filter(Boolean))];
-  const modes = ['All', ...new Set(jobs.map(x => {
-    const raw = (x.location || x.mode || x.m || '').trim();
-    return raw ? raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase() : '';
-  }).filter(Boolean))];
+  useEffect(() => {
+    loadJobs();
+  }, [loadJobs]);
 
-  const filtered = jobs.filter(x => {
-    const itemDomain = (x.domain || x.d || '').toLowerCase();
-    const itemMode = (x.location || x.mode || x.m || '').toLowerCase();
-    const title = (x.title || x.t || '').toLowerCase();
-    const internId = (x.intern_id || '').toLowerCase();
-    const expLevel = (x.experience_level || '').toLowerCase();
-    const empType = (x.employment_type || '').toLowerCase();
+  const openApplyModal = (roleTitle) => {
+    setSelectedRole(roleTitle);
+    setApplicantName('');
+    setApplicantEmail('');
+    setApplicantNote('');
+    setApplyStatus({ type: '', text: '' });
+  };
+
+  const handleApplySubmit = async (e) => {
+    e.preventDefault();
+    const name = applicantName.trim();
+    const email = applicantEmail.trim();
+    const note = applicantNote.trim();
+
+    if (!name) {
+      setApplyStatus({ type: 'error', text: 'Enter your full name to submit.' });
+      return;
+    }
+    if (!EMAIL_RE.test(email)) {
+      setApplyStatus({ type: 'error', text: 'Enter a valid email address.' });
+      return;
+    }
+
+    setSubmitting(true);
+    setApplyStatus({ type: '', text: '' });
+    try {
+      const res = await fetch(`${API_BASE}/api/apply`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          role: selectedRole,
+          name,
+          email,
+          note,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.detail || `Submission failed with status ${res.status}.`);
+      }
+      setApplyStatus({
+        type: 'success',
+        text: `Application submitted for ${selectedRole}. Confirmation sent for ${name}.`,
+      });
+    } catch {
+      setApplyStatus({
+        type: 'error',
+        text: 'Backend service is offline. Use Draft email below to send your application directly.',
+      });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const domains = ['All', ...new Set(jobs.map((x) => (x.domain || x.d || '').trim()).filter(Boolean))];
+  const modes = [
+    'All',
+    ...new Set(
+      jobs
+        .map((x) => {
+          const raw = (x.location || x.mode || x.m || '').trim();
+          return raw ? raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase() : '';
+        })
+        .filter(Boolean)
+    ),
+  ];
+
+  const filtered = jobs.filter((x) => {
+    const itemDomain = (x.domain || x.d || '').trim().toLowerCase();
+    const itemMode = (x.location || x.mode || x.m || '').trim().toLowerCase();
+    const title = (x.title || x.t || '').trim().toLowerCase();
+    const internId = (x.intern_id || '').trim().toLowerCase();
+    const expLevel = (x.experience_level || '').trim().toLowerCase();
+    const empType = (x.employment_type || '').trim().toLowerCase();
 
     let skillsStr = '';
     if (Array.isArray(x.skills)) skillsStr = x.skills.join(' ');
@@ -46,7 +125,8 @@ export default function InternshipPortal() {
     const matchesDomain = domain === 'All' || itemDomain === domain.toLowerCase();
     const matchesMode = mode === 'All' || itemMode === mode.toLowerCase();
     const qLower = query.toLowerCase().trim();
-    const matchesQuery = !qLower ||
+    const matchesQuery =
+      !qLower ||
       title.includes(qLower) ||
       internId.includes(qLower) ||
       itemMode.includes(qLower) ||
@@ -58,144 +138,288 @@ export default function InternshipPortal() {
   });
 
   return (
-    <section id="internships" className="alt">
-      <h2 className="reveal">Internship Portal</h2>
-      <p className="sub reveal">Search and filter open roles across domains, modes and durations.</p>
+    <section id="internships" className="section alt">
+      <div className="container">
+        <div className="section-head reveal">
+          <h2 className="heading-2">Internship portal</h2>
+          <p className="body-3 section-sub">
+            Search and filter open engineering roles across locations, experience levels, and tracks.
+          </p>
+        </div>
 
-      <div className="filters reveal">
-        <input
-          id="q"
-          className="search-input"
-          placeholder="Search roles, skills, intern ID…"
-          value={query}
-          onChange={e => setQuery(e.target.value)}
-        />
-        {domains.length > 1 && (
-          <span>
-            {domains.map(d => (
-              <button key={d} className={`chip${domain === d ? ' on' : ''}`} onClick={() => setDomain(d)}>{d}</button>
-            ))}
-          </span>
-        )}
-        {modes.length > 1 && (
-          <span>
-            {modes.map(m => (
-              <button key={m} className={`chip${mode === m ? ' on' : ''}`} onClick={() => setMode(m)}>{m}</button>
-            ))}
-          </span>
-        )}
-      </div>
+        <div className="filters reveal">
+          <input
+            id="q"
+            className="search-input body-6"
+            placeholder="Search roles, skills, or intern ID"
+            aria-label="Search internships"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          {domains.length > 1 && (
+            <div className="chip-group" role="group" aria-label="Filter by domain">
+              {domains.map((d) => (
+                <button
+                  key={d}
+                  type="button"
+                  className={`chip button-sm${domain === d ? ' on' : ''}`}
+                  onClick={() => setDomain(d)}
+                >
+                  {d}
+                </button>
+              ))}
+            </div>
+          )}
+          {modes.length > 1 && (
+            <div className="chip-group" role="group" aria-label="Filter by work mode">
+              {modes.map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  className={`chip button-sm${mode === m ? ' on' : ''}`}
+                  onClick={() => setMode(m)}
+                >
+                  {m}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
 
-      <div className="grid">
-        {loading ? (
-          [0, 1, 2].map(idx => (
-            <div className="card job skeleton-card" key={idx} aria-hidden="true">
-              <div className="sk-box" style={{ width: '100%', height: 180, borderRadius: 0 }} />
-              <div className="job-body" style={{ gap: 12 }}>
-                <div className="sk-box sk-line" style={{ width: '75%', height: 20 }} />
-                <div className="sk-box sk-line" style={{ width: '55%', height: 14 }} />
-                <div style={{ display: 'flex', gap: 8 }}>
-                  <div className="sk-box sk-pill" style={{ width: 68, height: 24 }} />
-                  <div className="sk-box sk-pill" style={{ width: 80, height: 24 }} />
+        <div className="grid-auto">
+          {loading ? (
+            [0, 1, 2].map((idx) => (
+              <div className="card job-card" key={idx} aria-hidden="true">
+                <div className="sk-box" style={{ width: '100%', aspectRatio: '16 / 9' }} />
+                <div className="card-body">
+                  <div className="sk-box" style={{ width: '75%', height: 20 }} />
+                  <div className="sk-box" style={{ width: '55%', height: 16 }} />
+                  <div style={{ display: 'flex', gap: 8 }}>
+                    <div className="sk-box sk-pill" style={{ width: 64, height: 24 }} />
+                    <div className="sk-box sk-pill" style={{ width: 80, height: 24 }} />
+                  </div>
                 </div>
-                <div className="row" style={{ marginTop: 10 }}>
-                  <div className="sk-box sk-pill" style={{ width: 90, height: 24 }} />
-                  <div className="sk-box sk-pill" style={{ width: 84, height: 36 }} />
+                <div className="job-footer">
+                  <div className="sk-box sk-pill" style={{ width: 96, height: 24 }} />
+                  <div className="sk-box" style={{ width: 80, height: 32 }} />
                 </div>
               </div>
+            ))
+          ) : fetchError ? (
+            <div className="state-panel" role="alert">
+              <div className="ico">
+                <PortalIcon name="alert-triangle" />
+              </div>
+              <div style={{ display: 'grid', gap: 8, maxWidth: 480 }}>
+                <h3 className="title-2">Unable to load internships</h3>
+                <p className="body-6 card-mute">{fetchError}</p>
+              </div>
+              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
+                <button type="button" className="btn solid button-sm" onClick={loadJobs}>
+                  Retry loading
+                </button>
+                <a href="#connect" className="btn button-sm">
+                  Contact hiring team
+                </a>
+              </div>
             </div>
-          ))
-        ) : filtered.length === 0 ? (
-          <div className="empty">No internships match your filters.</div>
-        ) : (
-          filtered.map((x, i) => {
-            const title = x.title || x.t || 'Internship Role';
-            const rawLoc = (x.location || x.mode || x.m || '').trim();
-            const location = rawLoc ? rawLoc.charAt(0).toUpperCase() + rawLoc.slice(1).toLowerCase() : '';
-            const expLevel = x.experience_level || '';
-            const empType = x.employment_type || '';
-            const duration = x.duration || x.w || '';
-            const internId = x.intern_id || '';
-            const imageSrc = typeof x.image === 'string' ? x.image.trim() : '';
+          ) : filtered.length === 0 ? (
+            <div className="state-panel">
+              <div style={{ display: 'grid', gap: 8, maxWidth: 480 }}>
+                <h3 className="title-2">No internships found</h3>
+                <p className="body-6 card-mute">
+                  No open roles match your current search or filter selection.
+                </p>
+              </div>
+              {(query || domain !== 'All' || mode !== 'All') && (
+                <button
+                  type="button"
+                  className="btn button-sm"
+                  onClick={() => {
+                    setQuery('');
+                    setDomain('All');
+                    setMode('All');
+                  }}
+                >
+                  Clear filters
+                </button>
+              )}
+            </div>
+          ) : (
+            filtered.map((x, i) => {
+              const title = (x.title || x.t || 'Internship role').trim();
+              const rawLoc = (x.location || x.mode || x.m || '').trim();
+              const location = rawLoc ? rawLoc.charAt(0).toUpperCase() + rawLoc.slice(1).toLowerCase() : '';
+              const expLevel = (x.experience_level || '').trim();
+              const empType = (x.employment_type || '').trim();
+              const duration = (x.duration || x.w || '').trim();
+              const internId = (x.intern_id || '').trim();
+              const imageSrc = typeof x.image === 'string' ? x.image.trim() : '';
 
-            let skillsList = [];
-            if (Array.isArray(x.skills)) skillsList = x.skills;
-            else if (Array.isArray(x.s)) skillsList = x.s;
-            else if (typeof x.skills === 'string' && x.skills) skillsList = x.skills.split(',').map(s => s.trim());
+              let skillsList = [];
+              if (Array.isArray(x.skills)) skillsList = x.skills;
+              else if (Array.isArray(x.s)) skillsList = x.s;
+              else if (typeof x.skills === 'string' && x.skills) {
+                skillsList = x.skills.split(',').map((s) => s.trim());
+              }
 
-            // If skills list is empty, display experience level and employment type as tags
-            const tags = skillsList.length > 0 ? skillsList : [expLevel, empType].filter(Boolean);
+              const tags = skillsList.length > 0 ? skillsList : [expLevel, empType].filter(Boolean);
+              const metaParts = [location, empType, expLevel, duration].filter(Boolean);
 
-            const metaParts = [location, empType, expLevel, duration].filter(Boolean);
-
-            return (
-              <div className="card job" key={internId || i} style={{ animationDelay: `${i * 60}ms` }}>
-                <div className="job-img-box">
-                  {imageSrc ? (
-                    <img
-                      className="job-img"
-                      src={imageSrc}
-                      alt={title}
-                    />
-                  ) : (
-                    <div style={{ display: 'grid', placeItems: 'center', height: '100%', color: 'var(--mute)', fontSize: '13px' }}>
-                      No image in DB
-                    </div>
-                  )}
-                  {internId && (
-                    <span
-                      className="tag"
-                      style={{
-                        position: 'absolute',
-                        top: '12px',
-                        right: '12px',
-                        margin: 0,
-                        fontSize: '11px',
-                        fontWeight: 600,
-                        background: 'rgba(15, 23, 42, 0.82)',
-                        color: '#fff',
-                        borderColor: 'rgba(255, 255, 255, 0.25)',
-                        backdropFilter: 'blur(8px)',
-                      }}
-                    >
-                      {internId}
-                    </span>
-                  )}
-                </div>
-
-                <div className="job-body">
-                  <div>
-                    <h3 style={{ margin: '0 0 6px', fontSize: '18px', fontWeight: 600 }}>{title}</h3>
-                    {metaParts.length > 0 && (
-                      <p style={{ margin: '0 0 10px', color: 'var(--mute)', fontSize: '13px' }}>
-                        {metaParts.join(' · ')}
-                      </p>
+              return (
+                <div className="card job-card" key={internId || i}>
+                  <div className="job-img-box">
+                    {imageSrc ? (
+                      <img className="job-img" src={imageSrc} alt={title} />
+                    ) : (
+                      <div
+                        className="caption-2"
+                        style={{ display: 'grid', placeItems: 'center', height: '100%', color: 'var(--mute)' }}
+                      >
+                        Role preview unavailable
+                      </div>
                     )}
-                    <div>
+                    {internId && (
+                      <span className="job-id-badge caption-3">{internId}</span>
+                    )}
+                  </div>
+
+                  <div className="card-body">
+                    <h3 className="title-2">{title}</h3>
+                    {metaParts.length > 0 && (
+                      <p className="body-6 card-mute">{metaParts.join(' · ')}</p>
+                    )}
+                    <div className="tags-row">
                       {tags.map((tag, tagIdx) => (
-                        <span className="tag" key={`${tag}-${tagIdx}`}>{tag}</span>
+                        <span className="tag caption-4" key={`${tag}-${tagIdx}`}>
+                          {tag}
+                        </span>
                       ))}
                     </div>
                   </div>
 
-                  <div className="row" style={{ marginTop: '16px', paddingTop: '8px' }}>
-                    <span className="tag" style={{ margin: 0 }}>Free to apply</span>
+                  <div className="job-footer">
+                    <span className="tag caption-3">Free to apply</span>
                     <button
                       type="button"
-                      className="btn"
-                      onClick={() => {
-                        window.location.href = 'http://localhost:5173';
-                      }}
+                      className="btn solid button-sm"
+                      onClick={() => openApplyModal(title)}
                     >
-                      Apply
+                      Apply now
                     </button>
                   </div>
                 </div>
-              </div>
-            );
-          })
-        )}
+              );
+            })
+          )}
+        </div>
       </div>
+
+      {selectedRole && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="apply-modal-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelectedRole(null);
+          }}
+        >
+          <div className="modal-card">
+            <div className="modal-head">
+              <div>
+                <h3 id="apply-modal-title" className="heading-6">
+                  Apply for {selectedRole}
+                </h3>
+                <p className="caption-2 card-mute">Zero fee application</p>
+              </div>
+              <button
+                type="button"
+                className="btn-icon"
+                onClick={() => setSelectedRole(null)}
+                aria-label="Close application dialog"
+              >
+                <PortalIcon name="close" size={18} />
+              </button>
+            </div>
+
+            <form className="form-stack" onSubmit={handleApplySubmit} noValidate>
+              <div className="form-group">
+                <label className="form-label caption-3" htmlFor="apply-name">
+                  Full name
+                </label>
+                <input
+                  id="apply-name"
+                  type="text"
+                  className="form-input body-6"
+                  placeholder="Enter your full name"
+                  value={applicantName}
+                  onChange={(e) => setApplicantName(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label className="form-label caption-3" htmlFor="apply-email">
+                  Email address
+                </label>
+                <input
+                  id="apply-email"
+                  type="email"
+                  className="form-input body-6"
+                  placeholder="name@example.com"
+                  value={applicantEmail}
+                  onChange={(e) => setApplicantEmail(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label className="form-label caption-3" htmlFor="apply-note">
+                  Portfolio or note
+                </label>
+                <textarea
+                  id="apply-note"
+                  rows={3}
+                  className="form-input body-6"
+                  placeholder="Share GitHub profile, relevant coursework, or availability"
+                  value={applicantNote}
+                  onChange={(e) => setApplicantNote(e.target.value)}
+                />
+              </div>
+
+              {applyStatus.text && (
+                <div
+                  className={`inline-alert caption-2 ${applyStatus.type === 'error' ? 'is-error' : 'is-success'}`}
+                  role="alert"
+                >
+                  <PortalIcon
+                    name={applyStatus.type === 'error' ? 'alert-triangle' : 'check-circle'}
+                    size={16}
+                  />
+                  <span>{applyStatus.text}</span>
+                </div>
+              )}
+
+              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                <button type="submit" className="btn solid button-md" disabled={submitting}>
+                  {submitting ? 'Submitting application' : 'Submit application'}
+                </button>
+                <a
+                  href={`mailto:askhr@synergycloudai.com?subject=${encodeURIComponent(
+                    `Internship Application: ${selectedRole}`
+                  )}&body=${encodeURIComponent(
+                    `Name: ${applicantName}\nEmail: ${applicantEmail}\nNote: ${applicantNote}`
+                  )}`}
+                  className="btn button-md"
+                >
+                  Draft email
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

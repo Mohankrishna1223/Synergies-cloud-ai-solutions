@@ -2,31 +2,62 @@ import { useState, useEffect } from 'react';
 import { flushSync } from 'react-dom';
 import './index.css';
 
-import Header          from './components/Header';
-import PageSkeleton    from './components/PageSkeleton';
-import HeroSlider      from './components/HeroSlider';
-import HeroSection     from './components/HeroSection';
-import Stats           from './components/Stats';
-import MarqueeQuotes   from './components/MarqueeQuotes';
-import BFSISection     from './components/BFSISection';
-import InternshipPortal from './components/InternshipPortal';
+import Header                from './components/Header';
+import PageSkeleton          from './components/PageSkeleton';
+import HeroSection           from './components/HeroSection';
+import Stats                 from './components/Stats';
+import BFSISection           from './components/BFSISection';
+import TaglineReveal         from './components/TaglineReveal';
+import AppliedAI             from './components/AppliedAI';
+import { AIEvolution }       from './components/FlowCharts';
+import InternshipPortal      from './components/InternshipPortal';
 import CertificateValidation from './components/CertificateValidation';
-import AppliedAI       from './components/AppliedAI';
-import { AIEvolution } from './components/FlowCharts';
-import Community       from './components/Community';
-import Footer          from './components/Footer';
-import ChatBot         from './components/ChatBot';
+import Community             from './components/Community';
+import FAQSection            from './components/FAQSection';
+import Footer                from './components/Footer';
+import ChatBot               from './components/ChatBot';
+
+const SECTION_IDS = ['bfsi', 'insights', 'internships', 'certificates', 'community', 'faq'];
 
 function useReveal(isLoading) {
   useEffect(() => {
     if (isLoading) return;
     const io = new IntersectionObserver(
-      (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }),
-      { threshold: 0.12 }
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.1 }
     );
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [isLoading]);
+}
+
+function useActiveSection(isLoading) {
+  const [active, setActive] = useState('bfsi');
+
+  useEffect(() => {
+    if (isLoading) return;
+    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean);
+    if (elements.length === 0) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((e) => e.isIntersecting);
+        if (visible?.target?.id) setActive(visible.target.id);
+      },
+      { rootMargin: '-35% 0px -50% 0px', threshold: 0 }
+    );
+
+    elements.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [isLoading]);
+
+  return active;
 }
 
 export default function App() {
@@ -37,9 +68,10 @@ export default function App() {
   const [initialLoading, setInitialLoading] = useState(true);
 
   useReveal(initialLoading);
+  const activeSection = useActiveSection(initialLoading);
 
   useEffect(() => {
-    const timer = setTimeout(() => setInitialLoading(false), 650);
+    const timer = setTimeout(() => setInitialLoading(false), 550);
     return () => clearTimeout(timer);
   }, []);
 
@@ -58,7 +90,7 @@ export default function App() {
 
     const rect = e?.currentTarget?.getBoundingClientRect?.();
     const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 48;
-    const y = rect ? rect.top + rect.height / 2 : 34;
+    const y = rect ? rect.top + rect.height / 2 : 32;
     const endRadius = Math.hypot(
       Math.max(x, window.innerWidth - x),
       Math.max(y, window.innerHeight - y)
@@ -84,7 +116,7 @@ export default function App() {
             ],
           },
           {
-            duration: 550,
+            duration: 500,
             easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
             pseudoElement: '::view-transition-new(root)',
           }
@@ -102,47 +134,29 @@ export default function App() {
   }
 
   return (
-    <div className="portal-ready">
-      <Header
-        theme={theme}
-        toggleTheme={toggleTheme}
-      />
+    <div>
+      <a href="#main-content" className="skip-link button-sm">
+        Skip to content
+      </a>
 
-      {/* ── HERO SLIDER: first thing visible on load ── */}
-      <HeroSlider />
+      <Header theme={theme} toggleTheme={toggleTheme} activeSection={activeSection} />
 
-      {/* ── HERO TEXT with animated SVG orb ── */}
-      <HeroSection />
+      <main id="main-content">
+        <HeroSection />
+        <Stats />
+        <BFSISection />
+        <TaglineReveal />
+        <AppliedAI />
+        <AIEvolution />
+        <InternshipPortal />
+        <CertificateValidation />
+        <Community />
+        <FAQSection />
+      </main>
 
-      {/* ── STATS COUNTER ── */}
-      <Stats />
-
-      {/* ── SCROLLING QUOTES ── */}
-      <MarqueeQuotes />
-
-      {/* ── BFSI SOLUTIONS ── */}
-      <BFSISection />
-
-      {/* ── INTERNSHIP PORTAL ── */}
-      <InternshipPortal />
-
-      {/* ── CERTIFICATE VALIDATION ── */}
-      <CertificateValidation />
-
-      {/* ── APPLIED AI ── */}
-      <AppliedAI />
-
-      {/* ── AI EVOLUTION TIMELINE ── */}
-      <AIEvolution />
-
-      {/* ── COMMUNITY ── */}
-      <Community />
-
-      {/* ── CONNECT BOX & FOOTER SECTION ── */}
       <Footer />
 
-      {/* ── CHAT WIDGET ── */}
-      <ChatBot open={chatOpen} onClose={() => setChatOpen(o => !o)} />
+      <ChatBot open={chatOpen} onClose={() => setChatOpen((o) => !o)} />
     </div>
   );
 }
