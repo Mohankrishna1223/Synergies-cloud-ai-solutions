@@ -165,6 +165,12 @@ const ICON_PATHS = {
       <path d="m12 5 7 7-7 7" />
     </>
   ),
+  'arrow-up-right': (
+    <>
+      <path d="M7 17 17 7" />
+      <path d="M7 7h10v10" />
+    </>
+  ),
 };
 
 export default function PortalIcon({ name, size = 20, className = '' }) {

@@ -160,7 +160,15 @@ export default function Footer() {
           <div className="footer-links">
             <a className="footer-link-btn caption-2" href="#bfsi">BFSI</a>
             <a className="footer-link-btn caption-2" href="#insights">Applied AI</a>
-            <a className="footer-link-btn caption-2" href="#internships">Internships</a>
+            <a
+              className="footer-link-btn caption-2"
+              href="https://learn.synergycloudai.com/student"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Internship portal
+            </a>
+            <a className="footer-link-btn caption-2" href="#certificates">Verify certificate</a>
             <a className="footer-link-btn caption-2" href="#faq">FAQ</a>
             <button
               type="button"

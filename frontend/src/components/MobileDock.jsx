@@ -1,32 +1,137 @@
-import { motion } from 'motion/react';
+import { useState, useEffect, useRef } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import PortalIcon from './Icons';
 import { EASE_BASE } from './MotionPrimitives';
+
+const STUDENT_PORTAL_URL = 'https://learn.synergycloudai.com/student';
 
 const DOCK_ITEMS = [
   { id: 'top', label: 'Home', icon: 'home' },
   { id: 'bfsi', label: 'BFSI', icon: 'bank' },
   { id: 'insights', label: 'AI', icon: 'cpu' },
-  { id: 'internships', label: 'Interns', icon: 'award' },
+  { id: 'internships', label: 'Interns', icon: 'award', hasMenu: true },
   { id: 'connect', label: 'Connect', icon: 'mail' },
 ];
 
 export default function MobileDock({ activeSection, theme, toggleTheme }) {
+  const [internOpen, setInternOpen] = useState(false);
+  const dockRef = useRef(null);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setInternOpen(false);
+    };
+    const onPointerDown = (e) => {
+      if (dockRef.current && !dockRef.current.contains(e.target)) {
+        setInternOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, []);
+
   return (
     <motion.nav
+      ref={dockRef}
       className="mobile-dock"
       aria-label="Mobile navigation dock"
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: EASE_BASE }}
     >
+      <AnimatePresence>
+        {internOpen && (
+          <motion.div
+            className="dock-popover"
+            role="menu"
+            aria-label="Internships options"
+            initial={{ opacity: 0, y: 10, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.96 }}
+            transition={{ duration: 0.22, ease: EASE_BASE }}
+          >
+            <a
+              role="menuitem"
+              href={STUDENT_PORTAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-dropdown-item"
+              onClick={() => setInternOpen(false)}
+            >
+              <span className="nav-dropdown-icon">
+                <PortalIcon name="arrow-up-right" size={16} />
+              </span>
+              <span>
+                <span className="title-4" style={{ display: 'block' }}>
+                  Visit internship portal
+                </span>
+                <span className="caption-5 card-mute">Student tracks and enrollment</span>
+              </span>
+            </a>
+
+            <a
+              role="menuitem"
+              href="#certificates"
+              className="nav-dropdown-item"
+              onClick={() => setInternOpen(false)}
+            >
+              <span className="nav-dropdown-icon">
+                <PortalIcon name="shield-check" size={16} />
+              </span>
+              <span>
+                <span className="title-4" style={{ display: 'block' }}>
+                  Verify certificate
+                </span>
+                <span className="caption-5 card-mute">Check issued credentials</span>
+              </span>
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {DOCK_ITEMS.map((item) => {
-        const isActive = activeSection === item.id;
+        const isActive =
+          activeSection === item.id ||
+          (item.id === 'internships' && activeSection === 'certificates');
+
+        if (item.hasMenu) {
+          return (
+            <motion.button
+              key={item.id}
+              type="button"
+              className={`dock-item${isActive || internOpen ? ' is-active' : ''}`}
+              aria-expanded={internOpen}
+              aria-haspopup="menu"
+              onClick={() => setInternOpen((o) => !o)}
+              whileTap={{ scale: 0.9 }}
+              transition={{ duration: 0.2, ease: EASE_BASE }}
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="dock-active-pill"
+                  className="dock-active-pill"
+                  transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                />
+              )}
+              <span className="dock-icon">
+                <PortalIcon name={item.icon} size={18} />
+              </span>
+              <span className="dock-label caption-5">{item.label}</span>
+            </motion.button>
+          );
+        }
+
         return (
           <motion.a
             key={item.id}
             href={`#${item.id}`}
             className={`dock-item${isActive ? ' is-active' : ''}`}
             aria-current={isActive ? 'location' : undefined}
+            onClick={() => setInternOpen(false)}
             whileTap={{ scale: 0.9 }}
             transition={{ duration: 0.2, ease: EASE_BASE }}
           >

@@ -22,8 +22,8 @@ import { EASE_BASE }         from './components/MotionPrimitives';
 
 const SECTION_IDS = ['top', 'bfsi', 'insights', 'community', 'faq', 'connect'];
 
-function isInternshipsRoute() {
-  return window.location.hash === '#internships' || window.location.hash === '#certificates';
+function isCertificateRoute() {
+  return window.location.hash === '#certificates' || window.location.hash === '#internships';
 }
 
 function useReveal(isLoading, view) {
@@ -49,8 +49,8 @@ function useActiveSection(isLoading, view) {
 
   useEffect(() => {
     if (isLoading) return;
-    if (view === 'internships') {
-      setActive('internships');
+    if (view === 'certificates') {
+      setActive('certificates');
       return;
     }
     const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean);
@@ -77,24 +77,17 @@ export default function App() {
   );
   const [chatOpen, setChatOpen] = useState(false);
   const [initialLoading, setInitialLoading] = useState(true);
-  const [view, setView] = useState(() => (isInternshipsRoute() ? 'internships' : 'home'));
+  const [view, setView] = useState(() => (isCertificateRoute() ? 'certificates' : 'home'));
 
   useReveal(initialLoading, view);
   const activeSection = useActiveSection(initialLoading, view);
 
   useEffect(() => {
     const onHashChange = () => {
-      const nextView = isInternshipsRoute() ? 'internships' : 'home';
+      const nextView = isCertificateRoute() ? 'certificates' : 'home';
       setView(nextView);
-      if (nextView === 'internships') {
-        const targetId = window.location.hash.replace('#', '');
-        if (targetId === 'certificates') {
-          requestAnimationFrame(() => {
-            document.getElementById('certificates')?.scrollIntoView({ behavior: 'smooth' });
-          });
-        } else {
-          window.scrollTo({ top: 0, behavior: 'auto' });
-        }
+      if (nextView === 'certificates') {
+        window.scrollTo({ top: 0, behavior: 'auto' });
       } else {
         const targetId = window.location.hash.replace('#', '');
         if (targetId) {
@@ -190,16 +183,22 @@ export default function App() {
 
         <main id="main-content">
           <AnimatePresence mode="wait">
-            {view === 'internships' ? (
+            {view === 'certificates' ? (
               <motion.div
-                key="internships-view"
+                key="certificates-view"
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.35, ease: EASE_BASE }}
               >
-                <InternshipPortal onBack={goHome} />
-                <CertificateValidation />
+                {window.location.hash === '#internships' ? (
+                  <>
+                    <InternshipPortal onBack={goHome} />
+                    <CertificateValidation />
+                  </>
+                ) : (
+                  <CertificateValidation onBack={goHome} />
+                )}
               </motion.div>
             ) : (
               <motion.div

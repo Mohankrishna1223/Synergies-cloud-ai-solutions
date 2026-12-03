@@ -4,7 +4,7 @@ import PortalIcon from './Icons';
 import { API_BASE } from '../config';
 import { TextEffect, EASE_BASE } from './MotionPrimitives';
 
-export default function CertificateValidation() {
+export default function CertificateValidation({ onBack }) {
   const [studentId, setStudentId] = useState('');
   const [name, setName] = useState('');
   const [loading, setLoading] = useState(false);
@@ -65,8 +65,15 @@ export default function CertificateValidation() {
   };
 
   return (
-    <section id="certificates" className="section alt">
+    <section id="certificates" className={onBack ? 'section' : 'section alt'}>
       <div className="container">
+        {onBack && (
+          <div style={{ marginBottom: 'var(--space-300)' }}>
+            <button type="button" className="btn button-sm" onClick={onBack}>
+              Back to home
+            </button>
+          </div>
+        )}
         <div className="section-head">
           <TextEffect as="h2" className="heading-2" stagger={0.05}>
             Certificate validation

@@ -229,6 +229,70 @@ body {
   z-index: 0;
 }
 
+.nav-dropdown-wrap {
+  position: relative;
+}
+.nav-dropdown-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + var(--space-100));
+  left: 0;
+  min-width: 260px;
+  padding: var(--space-75);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--line);
+  background: var(--card);
+  display: grid;
+  gap: var(--space-50);
+  z-index: 120;
+}
+.nav-dropdown-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-100);
+  padding: var(--space-100);
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background var(--dur-hover) var(--ease-base);
+}
+.nav-dropdown-item:hover {
+  background: var(--card-alt);
+}
+.nav-dropdown-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--brand);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.mobile-sublinks {
+  display: grid;
+  gap: var(--space-75);
+  padding-left: var(--space-200);
+}
+.mobile-sublink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-100) var(--space-200);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+}
+
 .header-actions {
   display: flex;
   align-items: center;
@@ -1303,6 +1367,21 @@ html.theme-transition::view-transition-new(root) { z-index: 9999; }
   .dock-label {
     position: relative;
     z-index: 1;
+  }
+  .dock-popover {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% + var(--space-100));
+    margin-inline: auto;
+    max-width: 320px;
+    padding: var(--space-75);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--line);
+    background: var(--card);
+    display: grid;
+    gap: var(--space-50);
+    z-index: 190;
   }
   .fab {
     bottom: var(--space-900);

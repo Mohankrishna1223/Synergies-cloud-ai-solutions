@@ -14,7 +14,7 @@ const FAQS = [
   },
   {
     q: 'How can employers verify a Synergy certificate?',
-    a: 'Open the Internships page from the top navigation menu and use the Certificate Validation section to check the live registry status.',
+    a: 'Open Internships in the top navigation menu and select Verify certificate to check the live registry status.',
   },
   {
     q: 'Which BFSI workflows do your enterprise systems support?',

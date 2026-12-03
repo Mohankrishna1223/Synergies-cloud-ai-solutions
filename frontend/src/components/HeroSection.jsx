@@ -67,8 +67,14 @@ export default function HeroSection() {
                 Explore BFSI solutions
                 <PortalIcon name="arrow-right" size={16} />
               </a>
-              <a href="#internships" className="btn button-md">
-                View open internships
+              <a
+                href="https://learn.synergycloudai.com/student"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn button-md"
+              >
+                Visit internship portal
+                <PortalIcon name="arrow-up-right" size={16} />
               </a>
             </motion.div>
 
