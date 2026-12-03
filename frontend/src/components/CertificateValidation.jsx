@@ -63,7 +63,7 @@ export default function CertificateValidation() {
   };
 
   return (
-    <section id="certificates" className="section alt">
+    <section id="certificates" className="section">
       <div className="container">
         <div className="section-head reveal">
           <h2 className="heading-2">Certificate validation</h2>

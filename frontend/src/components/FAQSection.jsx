@@ -32,7 +32,7 @@ export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section id="faq" className="section alt">
+    <section id="faq" className="section">
       <div className="container">
         <div className="section-head reveal">
           <h2 className="heading-2">Frequently asked questions</h2>

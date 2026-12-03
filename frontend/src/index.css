@@ -930,11 +930,20 @@ html.theme-transition::view-transition-new(root) { z-index: 9999; }
   color: var(--mute);
 }
 
-/* Connect Section (Flat Dark Surface #181818, zero gradients) */
+/* Connect Section (Flat Dark Surface, zero gradients) */
 .connect-panel {
   background: #181818;
   border: 1px solid #313131;
   color: #ffffff;
+}
+[data-theme="dark"] .connect-panel {
+  background: #1F1F1F;
+}
+[data-theme="dark"] .connect-panel .split-form-box {
+  background: #272727;
+}
+[data-theme="dark"] .connect-panel .form-input {
+  background: #181818;
 }
 .connect-panel .card-mute,
 .connect-panel .detail-label,
@@ -976,7 +985,7 @@ html.theme-transition::view-transition-new(root) { z-index: 9999; }
 
 /* Footer */
 .site-footer {
-  background: var(--bg);
+  background: var(--surface);
   border-top: 1px solid var(--line);
   padding-top: var(--space-800);
   padding-bottom: var(--space-500);

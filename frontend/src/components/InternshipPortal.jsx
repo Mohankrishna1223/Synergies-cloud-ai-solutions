@@ -4,7 +4,7 @@ import { API_BASE } from '../config';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export default function InternshipPortal() {
+export default function InternshipPortal({ onBack }) {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [fetchError, setFetchError] = useState('');
@@ -140,8 +140,15 @@ export default function InternshipPortal() {
   return (
     <section id="internships" className="section">
       <div className="container">
+        {onBack && (
+          <div style={{ marginBottom: 'var(--space-300)' }}>
+            <button type="button" className="btn button-sm" onClick={onBack}>
+              Back to home
+            </button>
+          </div>
+        )}
         <div className="section-head reveal">
-          <h2 className="heading-2">Internship portal</h2>
+          <h1 className="heading-2">Internship portal</h1>
           <p className="body-3 section-sub">
             Search and filter open engineering roles across locations, experience levels, and tracks.
           </p>

@@ -17,9 +17,13 @@ import FAQSection            from './components/FAQSection';
 import Footer                from './components/Footer';
 import ChatBot               from './components/ChatBot';
 
-const SECTION_IDS = ['bfsi', 'insights', 'internships', 'certificates', 'community', 'faq'];
+const SECTION_IDS = ['bfsi', 'insights', 'certificates', 'community', 'faq'];
 
-function useReveal(isLoading) {
+function isInternshipsRoute() {
+  return window.location.hash === '#internships';
+}
+
+function useReveal(isLoading, view) {
   useEffect(() => {
     if (isLoading) return;
     const io = new IntersectionObserver(
@@ -34,14 +38,18 @@ function useReveal(isLoading) {
     );
     document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [isLoading]);
+  }, [isLoading, view]);
 }
 
-function useActiveSection(isLoading) {
+function useActiveSection(isLoading, view) {
   const [active, setActive] = useState('bfsi');
 
   useEffect(() => {
     if (isLoading) return;
+    if (view === 'internships') {
+      setActive('internships');
+      return;
+    }
     const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean);
     if (elements.length === 0) return;
 
@@ -55,7 +63,7 @@ function useActiveSection(isLoading) {
 
     elements.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [isLoading]);
+  }, [isLoading, view]);
 
   return active;
 }
@@ -66,9 +74,37 @@ export default function App() {
   );
   const [chatOpen, setChatOpen] = useState(false);
   const [initialLoading, setInitialLoading] = useState(true);
+  const [view, setView] = useState(() => (isInternshipsRoute() ? 'internships' : 'home'));
 
-  useReveal(initialLoading);
-  const activeSection = useActiveSection(initialLoading);
+  useReveal(initialLoading, view);
+  const activeSection = useActiveSection(initialLoading, view);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const nextView = isInternshipsRoute() ? 'internships' : 'home';
+      setView(nextView);
+      if (nextView === 'internships') {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      } else {
+        const targetId = window.location.hash.replace('#', '');
+        if (targetId) {
+          requestAnimationFrame(() => {
+            document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+          });
+        }
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const goHome = () => {
+    if (window.location.hash === '#internships') {
+      window.location.hash = '#top';
+    }
+    setView('home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     const timer = setTimeout(() => setInitialLoading(false), 550);
@@ -142,16 +178,21 @@ export default function App() {
       <Header theme={theme} toggleTheme={toggleTheme} activeSection={activeSection} />
 
       <main id="main-content">
-        <HeroSection />
-        <Stats />
-        <BFSISection />
-        <TaglineReveal />
-        <AppliedAI />
-        <AIEvolution />
-        <InternshipPortal />
-        <CertificateValidation />
-        <Community />
-        <FAQSection />
+        {view === 'internships' ? (
+          <InternshipPortal onBack={goHome} />
+        ) : (
+          <>
+            <HeroSection />
+            <Stats />
+            <BFSISection />
+            <TaglineReveal />
+            <AppliedAI />
+            <AIEvolution />
+            <CertificateValidation />
+            <Community />
+            <FAQSection />
+          </>
+        )}
       </main>
 
       <Footer />

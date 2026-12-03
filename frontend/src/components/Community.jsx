@@ -26,7 +26,7 @@ const CARDS = [
 
 export default function Community() {
   return (
-    <section id="community" className="section">
+    <section id="community" className="section alt">
       <div className="container">
         <div className="section-head reveal">
           <h2 className="heading-2">Built with the community</h2>
