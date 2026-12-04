@@ -1073,11 +1073,90 @@ html.theme-transition::view-transition-new(root) { z-index: 9999; }
   color: #000000;
 }
 
+/* Who Are We Catalogue Styles */
+.who-hero {
+  display: grid;
+  gap: var(--space-300);
+  justify-items: start;
+}
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-300);
+}
+.clean-list {
+  list-style: none;
+  margin: var(--space-100) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-100);
+}
+.clean-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-100);
+}
+.clean-list li svg {
+  margin-top: var(--space-50);
+  color: var(--brand);
+}
+.founder-lead {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: var(--space-300);
+  align-items: start;
+}
+.founder-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--brand);
+  display: grid;
+  place-items: center;
+}
+.founder-avatar-sm {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--brand);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.rubric-list {
+  display: grid;
+  gap: var(--space-200);
+}
+.rubric-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 40px;
+  gap: var(--space-200);
+  align-items: center;
+}
+.rubric-track {
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.rubric-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--brand);
+  transform-origin: left;
+  border-radius: var(--radius-full);
+}
+
 /* Footer */
 .site-footer {
   background: var(--bg);
   border-top: 1px solid var(--line);
-  padding-top: var(--space-800);
+  padding-top: var(--space-400);
   padding-bottom: var(--space-500);
 }
 .footer-bottom {
@@ -1394,9 +1473,21 @@ html.theme-transition::view-transition-new(root) { z-index: 9999; }
   .site-footer {
     padding-bottom: calc(var(--space-900) + var(--space-400));
   }
+  .header-wrap,
   .nav,
   .sk-hide-mobile {
     display: none;
+  }
+  .compare-grid,
+  .founder-lead {
+    grid-template-columns: 1fr;
+  }
+  .rubric-row {
+    grid-template-columns: 1fr 40px;
+  }
+  .rubric-track {
+    grid-column: 1 / -1;
+    order: 3;
   }
   .menu-toggle {
     display: grid;

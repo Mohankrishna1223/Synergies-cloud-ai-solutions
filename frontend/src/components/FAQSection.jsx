@@ -26,7 +26,7 @@ const FAQS = [
   },
   {
     q: 'How do I contact the hiring or enterprise team directly?',
-    a: 'Use the Connect With Us section at the bottom of the page to compose an email to askhr@synergycloudai.com or call +91 9866856453.',
+    a: 'Select Support in the navigation menu to email askhr@synergycloudai.com or call +91 9866856453.',
   },
 ];
 

@@ -171,6 +171,18 @@ const ICON_PATHS = {
       <path d="M7 7h10v10" />
     </>
   ),
+  'help-circle': (
+    <>
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M9.5 9.25a2.5 2.5 0 0 1 4.8.9c0 1.65-2.3 2.15-2.3 3.35" />
+      <path d="M12 17h.01" />
+    </>
+  ),
+  check: (
+    <>
+      <path d="m5 12 4.5 4.5L19 7" />
+    </>
+  ),
 };
 
 export default function PortalIcon({ name, size = 20, className = '' }) {

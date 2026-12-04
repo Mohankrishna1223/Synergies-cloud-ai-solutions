@@ -49,7 +49,7 @@ export default function ChatBot({ open, onClose }) {
     } catch {
       const reply =
         FAQ[q] ||
-        'Reach our team directly at askhr@synergycloudai.com or via the Connect With Us form.';
+        'Reach our team directly at askhr@synergycloudai.com or select Support in the navigation menu.';
       setMsgs((m) => [...m, { t: reply, c: 'bot' }]);
     }
   };

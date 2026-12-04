@@ -13,6 +13,8 @@ import AppliedAI             from './components/AppliedAI';
 import { AIEvolution }       from './components/FlowCharts';
 import CertificateValidation from './components/CertificateValidation';
 import InternshipPortal      from './components/InternshipPortal';
+import WhoAreWe              from './components/WhoAreWe';
+import SupportSection        from './components/SupportSection';
 import Community             from './components/Community';
 import FAQSection            from './components/FAQSection';
 import Footer                from './components/Footer';
@@ -20,10 +22,15 @@ import ChatBot               from './components/ChatBot';
 import MobileDock            from './components/MobileDock';
 import { EASE_BASE }         from './components/MotionPrimitives';
 
-const SECTION_IDS = ['top', 'bfsi', 'insights', 'community', 'faq', 'connect'];
+const SECTION_IDS = ['top', 'bfsi', 'insights', 'community', 'faq'];
 
-function isCertificateRoute() {
-  return window.location.hash === '#certificates' || window.location.hash === '#internships';
+function resolveRouteFromHash() {
+  const hash = window.location.hash;
+  if (hash === '#who-are-we') return 'who-are-we';
+  if (hash === '#support' || hash === '#connect') return 'support';
+  if (hash === '#certificates') return 'certificates';
+  if (hash === '#internships') return 'internships';
+  return 'home';
 }
 
 function useReveal(isLoading, view) {
@@ -49,8 +56,8 @@ function useActiveSection(isLoading, view) {
 
   useEffect(() => {
     if (isLoading) return;
-    if (view === 'certificates') {
-      setActive('certificates');
+    if (view !== 'home') {
+      setActive(view);
       return;
     }
     const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean);
@@ -77,16 +84,16 @@ export default function App() {
   );
   const [chatOpen, setChatOpen] = useState(false);
   const [initialLoading, setInitialLoading] = useState(true);
-  const [view, setView] = useState(() => (isCertificateRoute() ? 'certificates' : 'home'));
+  const [view, setView] = useState(() => resolveRouteFromHash());
 
   useReveal(initialLoading, view);
   const activeSection = useActiveSection(initialLoading, view);
 
   useEffect(() => {
     const onHashChange = () => {
-      const nextView = isCertificateRoute() ? 'certificates' : 'home';
+      const nextView = resolveRouteFromHash();
       setView(nextView);
-      if (nextView === 'certificates') {
+      if (nextView !== 'home') {
         window.scrollTo({ top: 0, behavior: 'auto' });
       } else {
         const targetId = window.location.hash.replace('#', '');
@@ -102,7 +109,7 @@ export default function App() {
   }, []);
 
   const goHome = () => {
-    if (window.location.hash === '#internships' || window.location.hash === '#certificates') {
+    if (view !== 'home') {
       window.location.hash = '#top';
     }
     setView('home');
@@ -183,7 +190,27 @@ export default function App() {
 
         <main id="main-content">
           <AnimatePresence mode="wait">
-            {view === 'certificates' ? (
+            {view === 'who-are-we' ? (
+              <motion.div
+                key="who-are-we-view"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.35, ease: EASE_BASE }}
+              >
+                <WhoAreWe onBack={goHome} />
+              </motion.div>
+            ) : view === 'support' ? (
+              <motion.div
+                key="support-view"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.35, ease: EASE_BASE }}
+              >
+                <SupportSection onBack={goHome} />
+              </motion.div>
+            ) : view === 'certificates' ? (
               <motion.div
                 key="certificates-view"
                 initial={{ opacity: 0, y: 12 }}
@@ -191,14 +218,18 @@ export default function App() {
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.35, ease: EASE_BASE }}
               >
-                {window.location.hash === '#internships' ? (
-                  <>
-                    <InternshipPortal onBack={goHome} />
-                    <CertificateValidation />
-                  </>
-                ) : (
-                  <CertificateValidation onBack={goHome} />
-                )}
+                <CertificateValidation onBack={goHome} />
+              </motion.div>
+            ) : view === 'internships' ? (
+              <motion.div
+                key="internships-view"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.35, ease: EASE_BASE }}
+              >
+                <InternshipPortal onBack={goHome} />
+                <CertificateValidation />
               </motion.div>
             ) : (
               <motion.div

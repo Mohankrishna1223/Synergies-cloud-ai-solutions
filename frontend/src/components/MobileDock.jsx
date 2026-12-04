@@ -6,11 +6,11 @@ import { EASE_BASE } from './MotionPrimitives';
 const STUDENT_PORTAL_URL = 'https://learn.synergycloudai.com/student';
 
 const DOCK_ITEMS = [
-  { id: 'top', label: 'Home', icon: 'home' },
-  { id: 'bfsi', label: 'BFSI', icon: 'bank' },
-  { id: 'insights', label: 'AI', icon: 'cpu' },
-  { id: 'internships', label: 'Interns', icon: 'award', hasMenu: true },
-  { id: 'connect', label: 'Connect', icon: 'mail' },
+  { id: 'top', label: 'Home', ariaLabel: 'Home', icon: 'home' },
+  { id: 'bfsi', label: 'BFSI', ariaLabel: 'BFSI solutions', icon: 'bank' },
+  { id: 'who-are-we', label: 'Who', ariaLabel: 'Who are we', icon: 'users' },
+  { id: 'internships', label: 'Interns', ariaLabel: 'Internships menu', icon: 'award', hasMenu: true },
+  { id: 'support', label: 'Support', ariaLabel: 'Support', icon: 'help-circle' },
 ];
 
 export default function MobileDock({ activeSection, theme, toggleTheme }) {
@@ -104,6 +104,7 @@ export default function MobileDock({ activeSection, theme, toggleTheme }) {
               key={item.id}
               type="button"
               className={`dock-item${isActive || internOpen ? ' is-active' : ''}`}
+              aria-label={item.ariaLabel}
               aria-expanded={internOpen}
               aria-haspopup="menu"
               onClick={() => setInternOpen((o) => !o)}
@@ -130,6 +131,7 @@ export default function MobileDock({ activeSection, theme, toggleTheme }) {
             key={item.id}
             href={`#${item.id}`}
             className={`dock-item${isActive ? ' is-active' : ''}`}
+            aria-label={item.ariaLabel}
             aria-current={isActive ? 'location' : undefined}
             onClick={() => setInternOpen(false)}
             whileTap={{ scale: 0.9 }}
