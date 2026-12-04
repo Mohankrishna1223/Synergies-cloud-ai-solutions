@@ -50,13 +50,13 @@ const COFOUNDERS = [
   {
     initials: 'SU',
     name: 'Suresh',
-    role: 'Co founder · Technical Lead, LTIMindtree · 15+ years',
+    role: 'Co founder · Technical Lead at reputed companies · 15+ years',
     bio: 'Leads a team of 20 with deep expertise in microservices and backend development across BFSI domains. Has built multiple AI agents to accelerate engineering delivery and reliability.',
   },
   {
     initials: 'SB',
     name: 'Srinivas',
-    role: 'Co founder · Technical Lead, PDI Technologies · 15+ years',
+    role: 'Co founder · Technical Lead at reputed companies · 15+ years',
     bio: 'Leads a team of 20 with expertise in microservices architecture and hands on AI driven application development across banking and financial services domains.',
   },
 ];
@@ -103,7 +103,7 @@ const SAFETY_STANDARDS = [
 ];
 
 const ELIGIBILITY = [
-  'Final year B.Tech students in CSE, IT, AI and ML, and related fields',
+  'All B.Tech students across CSE, IT, AI and ML, and related fields',
   'Basic programming in C, C++, Java, Python, or C#',
   'Understanding of HTTP and JSON; SQL helpful',
   'Own laptop, steady internet, 3 to 4 hours a day',
@@ -302,12 +302,12 @@ export default function WhoAreWe({ onBack }) {
               <div>
                 <h3 className="heading-4">Maddila Lokeshwara Rao</h3>
                 <p className="body-5 card-mute" style={{ marginTop: 4 }}>
-                  Senior Technical Architect, Feuji Software Solutions · Founder, Synergy Cloud AI Solutions
+                  Senior Technical Architect at reputed companies · Founder, Synergy Cloud AI Solutions
                 </p>
               </div>
               <p className="body-6 card-mute">
                 Lokesh has over 20 years of software engineering experience across BFSI domains and
-                leads three engineering teams at Feuji Software Solutions. He specializes in system
+                leads three engineering teams at reputed enterprise companies. He specializes in system
                 design, solution architecture, microservices, and AI agents built with the AWS
                 Strands Agents framework and custom RAG workflows.
               </p>
