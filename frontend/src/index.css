@@ -1042,73 +1042,133 @@ html.theme-transition::view-transition-new(root) { z-index: 9999; }
 
 /* Footer */
 .site-footer {
-  background: var(--bg);
-  border-top: 1px solid var(--line);
-  padding-top: var(--space-400);
-  padding-bottom: var(--space-500);
+  background: #0a1d37;
+  color: #c3d1e3;
+  border-top: 1px solid #304560;
+  padding-block: 60px 30px;
+  font-size: 14px;
+}
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.55fr .85fr 1fr 1.15fr;
+  gap: 32px;
+  padding-bottom: 44px;
+}
+.footer-brand .logo { --brand: #92bffc; color: white; }
+.footer-brand .logo-sub { color: #bdd4ef; }
+.footer-brand p { max-width: 30ch; line-height: 1.7; margin: 18px 0 0; }
+.footer-column, .footer-column address {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  justify-items: start;
+  font-style: normal;
+}
+.footer-column h2 { margin: 0 0 8px; font: 480 24px/1.2 var(--display); color: white; }
+.footer-column a, .footer-policies button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: inherit;
+  transition: color .2s;
+}
+.footer-column svg { color: #92bffc; }
+.footer-column a:hover, .footer-policies button:hover {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.site-footer .container :focus-visible { outline-color: #92bffc; }
+.footer-bottom, .footer-policies {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
 }
 .footer-bottom {
-  margin-top: var(--space-600);
-  padding-top: var(--space-300);
-  display: flex;
+  border-top: 1px solid #304560;
+  padding: 22px 80px 0 0;
   justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-200);
-  color: var(--mute);
+  color: #acbfd7;
+  font-size: 13px;
 }
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-200);
-}
-.footer-link-btn {
-  background: none;
-  border: none;
-  padding: var(--space-0);
-  color: var(--mute);
-  cursor: pointer;
-  font-family: inherit;
-  text-decoration: none;
-  transition: color var(--dur-hover) var(--ease-base);
-}
-.footer-link-btn:hover {
+.footer-bottom small { font: inherit; }
+.footer-policies button { background: none; border: none; padding: 4px 0; font: inherit; cursor: pointer; }
+.footer-dialog {
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xl);
   color: var(--ink);
+  background: transparent;
+}
+.footer-dialog::backdrop { background: #040e20aa; backdrop-filter: blur(6px); }
+@media (max-width: 960px) {
+  .footer-main { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .site-footer { padding-top: 38px; }
+  .footer-main { gap: 28px 12px; padding-bottom: 28px; grid-template-columns: .85fr 1.15fr; }
+  .footer-brand, .footer-column:last-child { grid-column: 1 / -1; }
+  .footer-brand p { max-width: 38ch; margin-top: 10px; }
+  .footer-column a { min-height: 32px; }
+  .footer-bottom { padding-right: 0; flex-direction: column; align-items: start; }
+  .footer-policies { gap: 16px; }
 }
 
-/* Chat Widget (No glow pulse, clean flat elevation) */
+/* Persistent assistant */
 .fab {
   position: fixed;
-  right: var(--space-300);
-  bottom: var(--space-300);
-  width: var(--space-600);
-  height: var(--space-600);
-  border-radius: var(--radius-full);
-  border: 1px solid var(--line);
-  background: var(--ink);
-  color: var(--bg);
-  display: grid;
-  place-items: center;
+  right: 16px;
+  bottom: 16px;
+  width: 92px;
+  height: 92px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
   cursor: pointer;
   z-index: 200;
-  transition: transform var(--dur-hover) var(--ease-base), background var(--dur-hover) var(--ease-base);
+  touch-action: manipulation;
+  transition: transform .25s var(--ease-base);
 }
-.fab:hover {
-  transform: translateY(-2px);
-  background: var(--brand);
-  border-color: var(--brand);
-  color: var(--brand-ink);
+.fab :is(canvas, img) {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 5px rgb(12 39 79 / 22%));
 }
-.fab:active {
-  transform: scale(0.96);
+.fab:active { transform: scale(.94); }
+.assistant-hello {
+  position: absolute;
+  right: 100%;
+  top: 10%;
+  white-space: nowrap;
+  padding: 7px 14px;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px 14px 2px 14px;
+  box-shadow: 0 4px 16px #10284b14;
+  font: 550 15px/1.5 'Public Sans Variable', sans-serif;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity .2s, transform .25s var(--ease-base);
 }
-
+.fab:focus-visible .assistant-hello { opacity: 1; transform: none; }
+@media (hover: hover) {
+  .fab:hover .assistant-hello { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .fab:hover { transform: translateY(-4px) scale(1.08); }
+}
 .chat-panel {
   position: fixed;
   right: var(--space-300);
-  bottom: var(--space-900);
+  bottom: 116px;
   width: min(360px, calc(100vw - 32px));
-  height: min(500px, 70vh);
+  height: min(500px, 100dvh - 132px);
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
@@ -1351,11 +1411,14 @@ html.theme-transition::view-transition-new(root) { z-index: 9999; }
     z-index: 190;
   }
   .fab {
-    bottom: var(--space-900);
-    right: var(--space-200);
+    width: 68px;
+    height: 68px;
+    bottom: calc(74px + max(10px, env(safe-area-inset-bottom)));
+    right: 6px;
   }
   .chat-panel {
-    bottom: calc(var(--space-900) + var(--space-800));
+    bottom: calc(150px + max(10px, env(safe-area-inset-bottom)));
+    height: min(500px, 100dvh - 166px - max(10px, env(safe-area-inset-bottom)));
     right: var(--space-200);
   }
   .site-footer {
@@ -1427,4 +1490,12 @@ html.theme-transition::view-transition-new(root) { z-index: 9999; }
   .tagline-word {
     opacity: 1;
   }
+}
+
+@media (max-height: 650px) {
+  .chat-panel .qs-list { display: none; }
+  .chat-panel .ch, .chat-panel .msgs { padding: 8px 12px; }
+}
+@media (max-height: 420px) {
+  .chat-panel.open { bottom: 8px; height: calc(100dvh - 16px); z-index: 201; }
 }

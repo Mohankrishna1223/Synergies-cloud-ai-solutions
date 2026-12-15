@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import PortalIcon from './Icons';
+import AssistantButton from './AssistantButton';
 import { API_BASE } from '../config';
 import { EASE_BASE } from './MotionPrimitives';
 
@@ -17,14 +18,14 @@ const FAQ = {
 
 export default function ChatBot({ open, onClose }) {
   const [msgs, setMsgs] = useState([
-    { t: 'Welcome to Synergy AI assistant. Ask a question or select a topic below.', c: 'bot' },
+    { t: 'Hi! I’m the Synergy AI assistant. What would you like to know?', c: 'bot' },
   ]);
   const [input, setInput] = useState('');
   const msgsRef = useRef(null);
 
   useEffect(() => {
     if (msgsRef.current) msgsRef.current.scrollTop = msgsRef.current.scrollHeight;
-  }, [msgs]);
+  }, [msgs, open]);
 
   const ask = async (q) => {
     setMsgs((m) => [...m, { t: q, c: 'me' }]);
@@ -63,15 +64,7 @@ export default function ChatBot({ open, onClose }) {
 
   return (
     <>
-      <button
-        id="fab"
-        type="button"
-        className="fab"
-        aria-label={open ? 'Close Synergy AI assistant' : 'Open Synergy AI assistant'}
-        onClick={onClose}
-      >
-        <PortalIcon name={open ? 'close' : 'message-square'} size={20} />
-      </button>
+      <AssistantButton open={open} onToggle={onClose} reply={msgs.findLast(message => message.c === 'bot')} />
 
       <AnimatePresence>
         {open && (
