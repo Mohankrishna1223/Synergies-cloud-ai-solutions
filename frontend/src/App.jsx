@@ -1,14 +1,12 @@
 import { useState, useEffect } from 'react';
 import { flushSync } from 'react-dom';
-import { MotionConfig, AnimatePresence, motion } from 'motion/react';
+import { MotionConfig, motion, useScroll } from 'motion/react';
 import './index.css';
+import './finance.css';
 
 import Header                from './components/Header';
-import PageSkeleton          from './components/PageSkeleton';
 import HeroSection           from './components/HeroSection';
-import Stats                 from './components/Stats';
 import BFSISection           from './components/BFSISection';
-import TaglineReveal         from './components/TaglineReveal';
 import AppliedAI             from './components/AppliedAI';
 import { AIEvolution }       from './components/FlowCharts';
 import CertificateValidation from './components/CertificateValidation';
@@ -33,9 +31,8 @@ function resolveRouteFromHash() {
   return 'home';
 }
 
-function useReveal(isLoading, view) {
+function useReveal(view) {
   useEffect(() => {
-    if (isLoading) return;
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
@@ -48,14 +45,13 @@ function useReveal(isLoading, view) {
     );
     document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [isLoading, view]);
+  }, [view]);
 }
 
-function useActiveSection(isLoading, view) {
+function useActiveSection(view) {
   const [active, setActive] = useState('top');
 
   useEffect(() => {
-    if (isLoading) return;
     if (view !== 'home') {
       setActive(view);
       return;
@@ -73,21 +69,18 @@ function useActiveSection(isLoading, view) {
 
     elements.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [isLoading, view]);
+  }, [view]);
 
   return active;
 }
 
 export default function App() {
-  const [theme, setTheme] = useState(() =>
-    window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-  );
+  const [theme, setTheme] = useState('light');
   const [chatOpen, setChatOpen] = useState(false);
-  const [initialLoading, setInitialLoading] = useState(true);
   const [view, setView] = useState(() => resolveRouteFromHash());
 
-  useReveal(initialLoading, view);
-  const activeSection = useActiveSection(initialLoading, view);
+  useReveal(view);
+  const activeSection = useActiveSection(view);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -99,11 +92,12 @@ export default function App() {
         const targetId = window.location.hash.replace('#', '');
         if (targetId) {
           requestAnimationFrame(() => {
-            document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+            document.getElementById(targetId)?.scrollIntoView();
           });
         }
       }
     };
+    onHashChange();
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
@@ -115,11 +109,6 @@ export default function App() {
     setView('home');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-
-  useEffect(() => {
-    const timer = setTimeout(() => setInitialLoading(false), 550);
-    return () => clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -175,9 +164,7 @@ export default function App() {
     });
   };
 
-  if (initialLoading) {
-    return <PageSkeleton />;
-  }
+  const { scrollYProgress } = useScroll();
 
   return (
     <MotionConfig reducedMotion="user">
@@ -186,70 +173,36 @@ export default function App() {
           Skip to content
         </a>
 
+        <motion.div aria-hidden="true" className="page-progress" style={{ scaleX: scrollYProgress }} />
         <Header theme={theme} toggleTheme={toggleTheme} activeSection={activeSection} />
 
         <main id="main-content">
-          <AnimatePresence mode="wait">
-            {view === 'who-are-we' ? (
-              <motion.div
-                key="who-are-we-view"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.35, ease: EASE_BASE }}
-              >
-                <WhoAreWe onBack={goHome} />
-              </motion.div>
-            ) : view === 'support' ? (
-              <motion.div
-                key="support-view"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.35, ease: EASE_BASE }}
-              >
-                <SupportSection onBack={goHome} />
-              </motion.div>
-            ) : view === 'certificates' ? (
-              <motion.div
-                key="certificates-view"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.35, ease: EASE_BASE }}
-              >
-                <CertificateValidation onBack={goHome} />
-              </motion.div>
-            ) : view === 'internships' ? (
-              <motion.div
-                key="internships-view"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.35, ease: EASE_BASE }}
-              >
+          <motion.div
+            key={view}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: EASE_BASE }}
+          >
+            {view === 'who-are-we' && <WhoAreWe onBack={goHome} />}
+            {view === 'support' && <SupportSection onBack={goHome} />}
+            {view === 'certificates' && <CertificateValidation onBack={goHome} />}
+            {view === 'internships' && (
+              <>
                 <InternshipPortal onBack={goHome} />
                 <CertificateValidation />
-              </motion.div>
-            ) : (
-              <motion.div
-                key="home-view"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.35, ease: EASE_BASE }}
-              >
-                <HeroSection />
-                <Stats />
-                <BFSISection />
-                <TaglineReveal />
-                <AppliedAI />
-                <AIEvolution />
-                <Community />
-                <FAQSection />
-              </motion.div>
+              </>
             )}
-          </AnimatePresence>
+            {view === 'home' && (
+              <>
+                <HeroSection />
+                <BFSISection />
+                <AppliedAI />
+                <Community />
+                <AIEvolution />
+                <FAQSection />
+              </>
+            )}
+          </motion.div>
         </main>
 
         <Footer />

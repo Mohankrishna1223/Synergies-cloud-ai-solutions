@@ -45,16 +45,11 @@ export default function BFSISection() {
   return (
     <section id="bfsi" className="section">
       <div className="container">
-        <div className="section-head">
+        <div className="solutions-heading">
           <TextEffect as="h2" className="heading-2" stagger={0.05}>
             BFSI solutions
           </TextEffect>
-          <p className="body-3 section-sub reveal">
-            Operational AI systems built for banking, financial services, and insurance workflows.
-          </p>
-        </div>
 
-        <div className="filters reveal">
           <div className="chip-group" role="group" aria-label="Filter BFSI solutions by domain">
             {CATEGORIES.map((cat) => {
               const isSelected = active === cat;
@@ -63,6 +58,7 @@ export default function BFSISection() {
                   key={cat}
                   type="button"
                   className={`chip button-sm${isSelected ? ' on' : ''}`}
+                  aria-pressed={isSelected}
                   onClick={() => setActive(cat)}
                 >
                   {isSelected && (
@@ -72,7 +68,7 @@ export default function BFSISection() {
                       transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                     />
                   )}
-                  <span style={{ position: 'relative', zIndex: 1 }}>{cat}</span>
+                  <span style={{ position: 'relative', zIndex: 1 }}>{cat === 'All' ? 'All use cases' : cat}</span>
                 </button>
               );
             })}
@@ -83,25 +79,20 @@ export default function BFSISection() {
           <AnimatePresence mode="popLayout">
             {filtered.map((x, i) => (
               <motion.div
-                className="card"
+                className="solution"
                 key={x.t || i}
                 layout
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.4, ease: EASE_BASE }}
-                whileHover={{ y: -4 }}
               >
-                <div className="card-body">
-                  <div className="ico">
-                    <PortalIcon name={x.icon || ICON_BY_TITLE[x.t] || 'shield-check'} />
-                  </div>
-                  <h3 className="title-2">{x.t}</h3>
-                  <p className="body-6 card-mute">{x.d}</p>
+                <div className="solution-domain">
+                  <PortalIcon name={x.icon || ICON_BY_TITLE[x.t] || 'shield-check'} size={23} />
+                  {x.c}
                 </div>
-                <div>
-                  <span className="tag caption-3">{x.c}</span>
-                </div>
+                <h3>{x.t}</h3>
+                <p className="body-6 card-mute">{x.d}</p>
               </motion.div>
             ))}
           </AnimatePresence>

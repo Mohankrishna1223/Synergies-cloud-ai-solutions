@@ -8,14 +8,6 @@ const FLOW_DATA = [
   ['Today', 'Retrieval and agents', 'Systems grounded in private enterprise records'],
 ];
 
-const JOURNEY_DATA = [
-  ['Step 1', 'Apply', 'Submit your profile for cohort review'],
-  ['Step 2', 'Learn', 'Complete structured mentor led tracks'],
-  ['Step 3', 'Build', 'Ship code on real company deliverables'],
-  ['Step 4', 'Intern', 'Join active Synergy delivery squads'],
-  ['Step 5', 'Grow', 'Lead reviews and mentor new cohorts'],
-];
-
 function StepGrid({ id, data }) {
   return (
     <AnimatedStagger className="steps-grid" style={{ '--cols': data.length }}>
@@ -51,21 +43,5 @@ export function AIEvolution() {
         <StepGrid id="flow" data={FLOW_DATA} />
       </div>
     </section>
-  );
-}
-
-export function StudentJourney() {
-  return (
-    <div style={{ marginTop: 'var(--space-600)' }}>
-      <div className="section-head">
-        <TextEffect as="h3" className="heading-4" stagger={0.05}>
-          The student journey
-        </TextEffect>
-        <p className="body-3 section-sub reveal">
-          Five clear stages from open application to project delivery.
-        </p>
-      </div>
-      <StepGrid id="journey" data={JOURNEY_DATA} />
-    </div>
   );
 }

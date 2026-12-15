@@ -8,9 +8,9 @@ const STUDENT_PORTAL_URL = 'https://learn.synergycloudai.com/student';
 const NAV_ITEMS = [
   { id: 'bfsi', label: 'BFSI' },
   { id: 'insights', label: 'Applied AI' },
-  { id: 'who-are-we', label: 'Who are we' },
+  { id: 'who-are-we', label: 'About' },
   { id: 'internships', label: 'Internships', hasMenu: true },
-  { id: 'community', label: 'Community' },
+  { id: 'community', label: 'Programme' },
   { id: 'faq', label: 'FAQ' },
 ];
 
@@ -47,15 +47,15 @@ export default function Header({ theme, toggleTheme, activeSection }) {
             <path
               d="M20 58h44a14 14 0 0 0 2-28 20 20 0 0 0-38-6A17 17 0 0 0 20 58z"
               fill="none"
-              stroke="#00aeef"
+              stroke="var(--brand)"
               strokeWidth="6"
             />
             <circle cx="30" cy="30" r="4" fill="currentColor" opacity="0.55" />
             <circle cx="42" cy="27" r="4" fill="currentColor" opacity="0.55" />
             <circle cx="54" cy="30" r="4" fill="currentColor" opacity="0.55" />
-            <rect x="26" y="36" width="8" height="22" fill="#00aeef" />
-            <rect x="38" y="33" width="8" height="25" fill="#00aeef" />
-            <rect x="50" y="36" width="8" height="22" fill="#00aeef" />
+            <rect x="26" y="36" width="8" height="22" fill="var(--brand)" />
+            <rect x="38" y="33" width="8" height="25" fill="var(--brand)" />
+            <rect x="50" y="36" width="8" height="22" fill="var(--brand)" />
           </svg>
           <span className="logo-text">
             <span className="title-3">Synergy Cloud</span>
@@ -122,14 +122,17 @@ export default function Header({ theme, toggleTheme, activeSection }) {
                           </span>
                           <span>
                             <span className="title-4" style={{ display: 'block' }}>
-                              Visit internship portal
+                              Student portal
                             </span>
                             <span className="caption-5 card-mute">
-                              Student tracks and enrollment
+                              Assignments and course access
                             </span>
                           </span>
                         </a>
 
+                        <a role="menuitem" href="#internships" className="nav-dropdown-item" onClick={() => handleNavClick()}>
+                          <PortalIcon name="award" size={16} /> Open internships
+                        </a>
                         <a
                           role="menuitem"
                           href="#certificates"
@@ -199,7 +202,7 @@ export default function Header({ theme, toggleTheme, activeSection }) {
           <a
             href="#support"
             onClick={handleNavClick}
-            className={`btn pill button-sm${activeSection === 'support' ? ' solid' : ''}`}
+            className={`btn button-sm${activeSection === 'support' ? ' solid' : ''}`}
           >
             Support
           </a>

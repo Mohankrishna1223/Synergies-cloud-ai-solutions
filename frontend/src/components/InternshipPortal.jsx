@@ -158,7 +158,7 @@ export default function InternshipPortal({ onBack }) {
           </p>
         </div>
 
-        <div className="filters reveal">
+        <div className="filters">
           <input
             id="q"
             className="search-input body-6"
@@ -197,7 +197,8 @@ export default function InternshipPortal({ onBack }) {
           )}
         </div>
 
-        <div className="grid-auto">
+        {loading && <span className="portal-loading" role="progressbar" aria-label="Loading internships" />}
+        <div className="grid-auto" aria-busy={loading}>
           {loading ? (
             [0, 1, 2].map((idx) => (
               <div className="card job-card" key={idx} aria-hidden="true">
@@ -423,6 +424,7 @@ export default function InternshipPortal({ onBack }) {
                 </div>
               )}
 
+              {submitting && <span className="portal-loading" role="progressbar" aria-label="Submitting application" />}
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                 <button type="submit" className="btn solid button-md" disabled={submitting}>
                   {submitting ? 'Submitting application' : 'Submit application'}

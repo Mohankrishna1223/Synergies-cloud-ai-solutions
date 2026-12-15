@@ -6,13 +6,13 @@ import { EASE_BASE } from './MotionPrimitives';
 
 const FAQ = {
   'What internships are open?':
-    'Open Internships in the top menu and select Visit internship portal to browse open roles.',
+    'Open Internships in the top menu and select Open internships to browse available roles.',
   'What BFSI solutions do you offer?':
     'Loan origination, transaction anomaly detection, claims routing, underwriting summaries, portfolio insights, and regulatory tracking.',
   'Which tech stack do you use?':
     'React frontends, Python FastAPI services, and AWS cloud infrastructure including DynamoDB.',
   'How do I apply?':
-    'Select Internships in the menu and click Visit internship portal to enroll at learn.synergycloudai.com.',
+    'Select Internships in the menu and choose Open internships to apply for a role.',
 };
 
 export default function ChatBot({ open, onClose }) {

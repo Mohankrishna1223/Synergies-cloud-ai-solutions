@@ -185,6 +185,7 @@ export default function CertificateValidation({ onBack }) {
                     </div>
                   )}
 
+                  {loading && <span className="portal-loading" role="progressbar" aria-label="Verifying certificate" />}
                   <div>
                     <button type="submit" className="btn solid button-md" disabled={loading}>
                       {loading ? 'Verifying record' : 'Verify certificate'}

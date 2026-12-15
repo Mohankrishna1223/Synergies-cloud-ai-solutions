@@ -5,8 +5,8 @@ import { TextEffect, EASE_BASE } from './MotionPrimitives';
 
 const FAQS = [
   {
-    q: 'How are internship cohorts structured?',
-    a: 'Cohorts follow five structured stages from application review and mentor led onboarding through live engineering delivery.',
+    q: 'How are students considered for internships?',
+    a: 'We review practical projects, consistency of daily submissions and technical understanding when shortlisting students for internships.',
   },
   {
     q: 'What kind of projects do interns work on?',

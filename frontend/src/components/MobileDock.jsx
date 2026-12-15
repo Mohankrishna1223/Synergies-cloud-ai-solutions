@@ -8,7 +8,7 @@ const STUDENT_PORTAL_URL = 'https://learn.synergycloudai.com/student';
 const DOCK_ITEMS = [
   { id: 'top', label: 'Home', ariaLabel: 'Home', icon: 'home' },
   { id: 'bfsi', label: 'BFSI', ariaLabel: 'BFSI solutions', icon: 'bank' },
-  { id: 'who-are-we', label: 'Who', ariaLabel: 'Who are we', icon: 'users' },
+  { id: 'who-are-we', label: 'About', ariaLabel: 'Who are we', icon: 'users' },
   { id: 'internships', label: 'Interns', ariaLabel: 'Internships menu', icon: 'award', hasMenu: true },
   { id: 'support', label: 'Support', ariaLabel: 'Support', icon: 'help-circle' },
 ];
@@ -67,12 +67,15 @@ export default function MobileDock({ activeSection, theme, toggleTheme }) {
               </span>
               <span>
                 <span className="title-4" style={{ display: 'block' }}>
-                  Visit internship portal
+                  Student portal
                 </span>
-                <span className="caption-5 card-mute">Student tracks and enrollment</span>
+                <span className="caption-5 card-mute">Assignments and course access</span>
               </span>
             </a>
 
+            <a role="menuitem" href="#internships" className="nav-dropdown-item" onClick={() => setInternOpen(false)}>
+              <PortalIcon name="award" size={16} /> Open internships
+            </a>
             <a
               role="menuitem"
               href="#certificates"
