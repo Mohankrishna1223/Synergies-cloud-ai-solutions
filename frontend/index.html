@@ -10,9 +10,103 @@
     <meta name="theme-color" content="#edf3fa" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Synergy Cloud AI Solutions | BFSI and Internship Portal</title>
+    <!-- Paint the loading layout before the application bundle is available. -->
+    <style>
+      body { margin: 0; }
+      .boot {
+        min-height: 100vh;
+        background: #fcfbf8;
+        overflow: hidden;
+      }
+      .boot-top { background: #edf3fa; }
+      .boot-row {
+        width: min(1152px, 100% - 48px);
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .boot-nav { height: 78px; }
+      .boot i, .boot-art::before, .boot-art::after {
+        display: block;
+        border-radius: 6px;
+        background: #d4e0ee;
+      }
+      .boot-nav i { width: 14%; height: 32px; }
+      .boot-nav i:nth-child(2) { width: 48%; height: 16px; }
+      .boot-nav i:last-child { width: 88px; height: 38px; }
+      .boot-hero { padding: 46px 0 48px; }
+      .boot-copy { width: 51%; }
+      .boot-copy i { height: clamp(42px, 5vw, 64px); width: 88%; }
+      .boot-copy i:nth-child(2) { width: 53%; margin-top: 14px; }
+      .boot-copy i:nth-child(3) { height: 16px; margin-top: 30px; width: 79%; }
+      .boot-copy i:nth-child(4) { height: 16px; margin-top: 12px; width: 66%; }
+      .boot-actions { margin-top: 28px; display: flex; gap: 12px; }
+      .boot-actions i, .boot-actions i:nth-child(2) { width: min(46%, 178px); height: 48px; margin: 0; }
+      .boot-art { width: 47%; aspect-ratio: 5/4; position: relative; }
+      .boot-art::before, .boot-art::after {
+        content: "";
+        position: absolute;
+        width: 64%;
+        aspect-ratio: 1.6;
+        border-radius: 6% / 10%;
+      }
+      .boot-art::before { left: 30%; top: 40%; transform: rotate(12deg); }
+      .boot-art::after { left: 7%; top: 9%; transform: rotate(-13deg); background-color: #c1d2e7; }
+      .boot-section { padding: 56px 0 24px; border-bottom: 1px solid #d4e0ee; }
+      .boot-section i { width: min(65%, 270px); height: 40px; }
+      .boot-list { gap: 32px; padding-top: 30px; }
+      .boot-list i { width: 100%; height: 98px; background-color: #e5ebf2; }
+      @media (prefers-reduced-motion: no-preference) {
+        .boot i, .boot-art::before, .boot-art::after {
+          background-image: linear-gradient(105deg, transparent 35%, #ffffff80 50%, transparent 65%);
+          background-size: 300% 100%;
+          animation: boot-shimmer 1.5s linear infinite;
+        }
+        @keyframes boot-shimmer {
+          from { background-position: 100% 0; }
+          to { background-position: 0 0; }
+        }
+      }
+      @media (max-width: 960px) {
+        .boot-nav { height: 66px; }
+        .boot-nav i:first-child { width: 145px; }
+        .boot-nav i:nth-child(2) { display: none; }
+      }
+      @media (max-width: 720px) {
+        .boot-row { width: calc(100% - 32px); }
+        .boot-hero { flex-direction: column; gap: 14px; padding: 38px 0 22px; }
+        .boot-copy { width: 100%; }
+        .boot-copy i:nth-child(3) { margin-top: 20px; }
+        .boot-art { width: min(100%, 420px); }
+        .boot-section { padding-top: 38px; }
+        .boot-list { flex-direction: column; }
+      }
+      @media (max-width: 360px) {
+        .boot-actions { flex-direction: column; gap: 8px; }
+        .boot-actions i, .boot-actions i:nth-child(2) { width: 100%; }
+      }
+    </style>
+    <noscript><style>.boot { display: none; }</style></noscript>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot" role="status" aria-label="Loading Synergy Cloud AI Solutions">
+        <div class="boot-top" aria-hidden="true">
+          <div class="boot-row boot-nav"><i></i><i></i><i></i></div>
+          <div class="boot-row boot-hero">
+            <div class="boot-copy">
+              <i></i><i></i><i></i><i></i>
+              <div class="boot-actions"><i></i><i></i></div>
+            </div>
+            <div class="boot-art"></div>
+          </div>
+        </div>
+        <div class="boot-row boot-section" aria-hidden="true"><i></i></div>
+        <div class="boot-row boot-list" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <noscript>Please enable JavaScript to use the Synergy Cloud AI Solutions portal.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
