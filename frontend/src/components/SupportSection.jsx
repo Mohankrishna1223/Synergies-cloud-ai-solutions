@@ -65,7 +65,7 @@ export default function SupportSection({ onBack }) {
                 <div>
                   <strong className="detail-label caption-3">Registered office</strong>
                   <p className="body-6">
-                    202, Plot no 526, Sarah Enclave, Gayatri Nagar, Madhapur, Hyderabad 500018
+                    202, Plot no 526, Sarah Enclave, Madhapur, Hyderabad 500018
                   </p>
                 </div>
               </div>

@@ -58,7 +58,6 @@ export default function Community() {
         <div className="programme-intro">
           <h2 className="heading-2">Student programme</h2>
           <p className="body-3 section-sub">Build practical AI and cloud engineering skills through projects in banking, financial services and insurance.</p>
-          <p className="title-2">Proposed course fee <strong>₹1,000</strong></p>
           <div className="hero-cta">
             <a className="btn solid button-md" href="#support">Enquire about courses</a>
             <a className="btn button-md" href="#internships">Open internships <PortalIcon name="arrow-right" size={16} /></a>
